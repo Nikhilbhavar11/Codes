@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Practicals Hub — Fast Code Reference (C++ &amp; Python)</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --bg-elevated: #111827;
+      --bg-card: #141b29;
+      --bg-code: #0d131f;
+      --bg-hover: #1c2638;
+      --border: #243044;
+      --border-strong: #334155;
+      --text: #e6edf7;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --cpp: #60a5fa;
+      --cpp-bg: rgba(59, 130, 246, 0.14);
+      --cpp-border: rgba(96, 165, 250, 0.35);
+      --py: #fbbf24;
+      --py-bg: rgba(251, 191, 36, 0.12);
+      --py-border: rgba(251, 191, 36, 0.35);
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.16);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+
+      /* Syntax tokens (Dark) */
+      --tok-kw: #ff7b72;
+      --tok-str: #a5d6ff;
+      --tok-num: #79c0ff;
+      --tok-com: #6e7f98;
+      --tok-prep: #d2a8ff;
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-code: #f8fafc;
+      --bg-hover: #eef2f7;
+      --border: #dce3ec;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --cpp: #1d4ed8;
+      --cpp-bg: rgba(37, 99, 235, 0.1);
+      --cpp-border: rgba(37, 99, 235, 0.3);
+      --py: #b45309;
+      --py-bg: rgba(217, 119, 6, 0.1);
+      --py-border: rgba(217, 119, 6, 0.3);
+      --success: #15803d;
+      --success-bg: rgba(22, 163, 74, 0.12);
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+
+      /* Syntax tokens (Light) */
+      --tok-kw: #cf222e;
+      --tok-str: #0a3069;
+      --tok-num: #0550ae;
+      --tok-com: #6e7781;
+      --tok-prep: #8250df;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: 8px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Search */
+    .search-wrap {
+      position: relative;
+      flex: 1 1 320px;
+      max-width: 560px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 76px 9px 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-code);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-dim);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-shortcut {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+    }
+
+    .clear-btn {
+      display: none;
+      border: none;
+      background: var(--bg-hover);
+      color: var(--text-muted);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-btn.visible {
+      display: inline-flex;
+    }
+
+    .clear-btn:hover {
+      color: var(--text);
+    }
+
+    /* Toolbar Controls */
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      flex-wrap: wrap;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover {
+      color: var(--text);
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-code);
+      color: var(--text-muted);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    /* Mobile Quick Chips */
+    .mobile-chips {
+      display: none;
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 0 20px 10px;
+      overflow-x: auto;
+      gap: 6px;
+      scrollbar-width: none;
+    }
+
+    .mobile-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--bg-code);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    /* Workspace Layout */
+    .shell {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 82px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      max-height: calc(100vh - 104px);
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 8px 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-item {
+      width: 100%;
+      text-align: left;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 9px;
+      padding: 8px 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13px;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-hover);
+      color: var(--text);
+    }
+
+    .nav-item.active {
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+      color: var(--text);
+    }
+
+    .nav-item.dimmed {
+      opacity: 0.35;
+    }
+
+    .nav-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 6px;
+      padding: 1px 6px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .nav-title {
+      flex: 1;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .nav-langs {
+      display: flex;
+      gap: 3px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .dot-lang {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .dot-cpp {
+      color: var(--cpp);
+      background: var(--cpp-bg);
+    }
+
+    .dot-py {
+      color: var(--py);
+      background: var(--py-bg);
+    }
+
+    /* Main Content */
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      min-width: 0;
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+      padding: 2px 4px;
+    }
+
+    .status-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12.5px;
+    }
+
+    .code-search-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      color: var(--text-muted);
+    }
+
+    .code-search-toggle input {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Practical Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title-group {
+      flex: 1 1 420px;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .badge-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .badge-lang {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .badge-cpp {
+      color: var(--cpp);
+      background: var(--cpp-bg);
+      border-color: var(--cpp-border);
+    }
+
+    .badge-py {
+      color: var(--py);
+      background: var(--py-bg);
+      border-color: var(--py-border);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .card-subtitle {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .card-aim {
+      padding: 12px 20px;
+      background: color-mix(in srgb, var(--bg-code) 65%, transparent);
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+
+    .card-aim p {
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+
+    .aim-bullets {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-muted);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 4px 18px;
+    }
+
+    .aim-bullets li {
+      margin: 0;
+    }
+
+    /* Code Grid */
+    .code-grid {
+      padding: 16px 20px 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .code-grid.split {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .code-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-code);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .code-box.cpp-box {
+      border-top: 3px solid var(--cpp);
+    }
+
+    .code-box.py-box {
+      border-top: 3px solid var(--py);
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 14px;
+      background: color-mix(in srgb, var(--bg-elevated) 85%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .code-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .lang-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .lang-pill.cpp {
+      color: var(--cpp);
+      background: var(--cpp-bg);
+    }
+
+    .lang-pill.py {
+      color: var(--py);
+      background: var(--py-bg);
+    }
+
+    .file-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .line-count {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+
+    .code-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .copy-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .copy-btn.copied {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .code-scroll {
+      overflow: auto;
+      max-height: 560px;
+      padding: 12px 0;
+    }
+
+    pre {
+      margin: 0;
+      font-family: "Cascadia Code", "Fira Code", Consolas, "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      tab-size: 4;
+    }
+
+    .code-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .ln {
+      width: 1%;
+      min-width: 42px;
+      padding: 0 12px 0 14px;
+      text-align: right;
+      color: var(--text-dim);
+      user-select: none;
+      -webkit-user-select: none;
+      vertical-align: top;
+      font-size: 12px;
+      opacity: 0.7;
+    }
+
+    .lc {
+      padding: 0 16px 0 6px;
+      white-space: pre;
+    }
+
+    /* Syntax Highlighting */
+    .tok-kw { color: var(--tok-kw); font-weight: 600; }
+    .tok-str { color: var(--tok-str); }
+    .tok-num { color: var(--tok-num); }
+    .tok-com { color: var(--tok-com); font-style: italic; }
+    .tok-prep { color: var(--tok-prep); }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: 16px;
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100;
+      background: var(--bg-elevated);
+      border: 1px solid var(--success);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.18s, transform 0.18s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .top-fab {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 90;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .top-fab.show {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    mark {
+      background: rgba(250, 204, 21, 0.28);
+      color: inherit;
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+
+    @media (max-width: 1040px) {
+      .shell {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+      .mobile-chips {
+        display: flex;
+      }
+      .code-grid.split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner {
+        padding: 10px 14px;
+      }
+      .shell {
+        padding: 14px;
+      }
+      .card-header, .card-aim, .code-grid {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      .search-shortcut .kbd {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <div class="brand-icon">DSA</div>
+        <div class="brand-text">
+          <h1>DSA Practicals Hub</h1>
+          <span>10 Assignments &middot; C++ &amp; Python</span>
+        </div>
+      </a>
+
+      <div class="search-wrap">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="Search topic, algorithm, or practical (e.g. bst, knapsack, heap, p4, infix)..."
+          autocomplete="off"
+        />
+        <div class="search-shortcut">
+          <button id="clearSearchBtn" class="clear-btn" title="Clear search" aria-label="Clear search">&times;</button>
+          <span class="kbd">/</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="seg-group" id="globalLangGroup" role="group" aria-label="Filter language">
+          <button class="seg-btn active" data-lang="all">All</button>
+          <button class="seg-btn" data-lang="cpp">C++</button>
+          <button class="seg-btn" data-lang="py">Python</button>
+        </div>
+
+        <div class="seg-group" id="layoutGroup" role="group" aria-label="Code layout">
+          <button class="seg-btn active" data-layout="stacked" title="Show C++ and Python stacked for full width">Stacked</button>
+          <button class="seg-btn" data-layout="split" title="Show C++ and Python side by side">Side-by-Side</button>
+        </div>
+
+        <button id="themeToggle" class="icon-btn" title="Toggle Dark / Light Theme">Light Mode</button>
+      </div>
+    </div>
+
+    <div id="mobileChips" class="mobile-chips"></div>
+  </header>
+
+  <div id="top" class="shell">
+    <aside class="sidebar" aria-label="Practicals index">
+      <div class="sidebar-header">
+        <span>Practicals (1&ndash;10)</span>
+        <span id="sidebarCount">10 / 10</span>
+      </div>
+      <ul id="navList" class="nav-list"></ul>
+    </aside>
+
+    <main class="main">
+      <div class="status-bar">
+        <span id="statusText">Showing all 10 practicals (P1&ndash;P3 C++ only, P4&ndash;P10 C++ &amp; Python)</span>
+        <div class="status-right">
+          <label class="code-search-toggle" title="Include code lines when searching">
+            <input type="checkbox" id="searchCodeToggle" />
+            <span>Search inside code</span>
+          </label>
+          <span>Press <span class="kbd">/</span> to search</span>
+        </div>
+      </div>
+
+      <div id="cardsContainer" class="main"></div>
+    </main>
+  </div>
+
+  <button id="topFab" class="top-fab" title="Scroll to top">&uarr; Top</button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const PRACTICALS = [{"id": 1, "code": "P1", "title": "Student Database (Dynamic Memory, Search & Sort)", "heading": "Assignment 1: Student Database Management", "aim": "Design a program to maintain a student database using dynamically allocated memory (realloc) with Linear Search, Binary Search, and Sorting Algorithms.", "bullets": ["Add and store student details (ID, Name, CGPA) using dynamically allocated memory.", "Expand the student list using realloc() as new entries are added.", "Implement Linear Search and Binary Search to find student records by ID.", "Sort student records by Name (Selection Sort, alphabetically) and CGPA (Bubble Sort).", "Analyze and compare search performance before and after sorting."], "tags": ["realloc", "dynamic memory", "struct", "linear search", "binary search", "bubble sort", "selection sort", "student database", "sorting", "searching"], "cppFile": "practical 1.txt", "pyFile": null, "cpp": "#include <iostream>\n#include <cstdlib>\n#include <cstring>\nusing namespace std;\n\nstruct Student {\n    int id;\n    char name[30];\n    float cgpa;\n};\n\nint main() {\n    Student *s = NULL;\n    int n = 0, ch, id;\n\n    do {\n        cout << \"\\n1.Add Student\";\n        cout << \"\\n2.Display\";\n        cout << \"\\n3.Linear Search\";\n        cout << \"\\n4.Binary Search\";\n        cout << \"\\n5.Bubble Sort by CGPA\";\n        cout << \"\\n6.Selection Sort by Name\";\n        cout << \"\\n7.Exit\";\n        cout << \"\\nEnter choice: \";\n        cin >> ch;\n\n        switch(ch) {\n\n        case 1:\n            n++;\n            s = (Student*)realloc(s, n * sizeof(Student));\n\n            cout << \"Enter ID: \";\n            cin >> s[n-1].id;\n\n            cout << \"Enter Name: \";\n            cin >> s[n-1].name;\n\n            cout << \"Enter CGPA: \";\n            cin >> s[n-1].cgpa;\n            break;\n\n        case 2:\n            for(int i = 0; i < n; i++)\n                cout << s[i].id << \" \" << s[i].name\n                     << \" \" << s[i].cgpa << endl;\n            break;\n\n        case 3:\n            cout << \"Enter ID: \";\n            cin >> id;\n\n            for(int i = 0; i < n; i++) {\n                if(s[i].id == id) {\n                    cout << \"Found: \" << s[i].name;\n                    break;\n                }\n                if(i == n-1)\n                    cout << \"Not Found\";\n            }\n            break;\n\n        case 4: {\n            // Sort by ID\n            for(int i = 0; i < n-1; i++)\n                for(int j = 0; j < n-i-1; j++)\n                    if(s[j].id > s[j+1].id)\n                        swap(s[j], s[j+1]);\n\n            cout << \"Enter ID: \";\n            cin >> id;\n\n            int l = 0, h = n-1, m, found = 0;\n\n            while(l <= h) {\n                m = (l+h)/2;\n\n                if(s[m].id == id) {\n                    cout << \"Found: \" << s[m].name;\n                    found = 1;\n                    break;\n                }\n                else if(s[m].id < id)\n                    l = m+1;\n                else\n                    h = m-1;\n            }\n\n            if(!found)\n                cout << \"Not Found\";\n            break;\n        }\n\n        case 5:\n            for(int i = 0; i < n-1; i++)\n                for(int j = 0; j < n-i-1; j++)\n                    if(s[j].cgpa > s[j+1].cgpa)\n                        swap(s[j], s[j+1]);\n\n            cout << \"Sorted by CGPA\";\n            break;\n\n        case 6:\n            for(int i = 0; i < n-1; i++) {\n                int min = i;\n\n                for(int j = i+1; j < n; j++)\n                    if(strcmp(s[j].name, s[min].name) < 0)\n                        min = j;\n\n                swap(s[i], s[min]);\n            }\n\n            cout << \"Sorted by Name\";\n            break;\n        }\n\n    } while(ch != 7);\n\n    free(s);\n    return 0;\n}\n", "py": null}, {"id": 2, "code": "P2", "title": "Stack ADT & Expression Conversion (Infix to Postfix / Prefix)", "heading": "Assignment No 2: Stack ADT & Expression Conversion", "aim": "Implement stack as an Abstract Data Type (ADT) using a singly linked list and use it for converting infix expressions to postfix and prefix.", "bullets": ["Singly linked list implementation of Stack (push, pop, peek, empty).", "Operator precedence handling (^, *, /, +, -) and parentheses.", "Convert Infix expression to Postfix.", "Convert Infix expression to Prefix."], "tags": ["stack", "adt", "singly linked list", "infix", "postfix", "prefix", "expression conversion", "operator precedence"], "cppFile": "p2.txt", "pyFile": null, "cpp": "#include <iostream>\n#include <string>\n#include <algorithm>\nusing namespace std;\n\nstruct Node {\n    char data;\n    Node* next;\n};\n\nclass Stack {\n    Node* top;\n\npublic:\n    Stack() {\n        top = NULL;\n    }\n\n    void push(char x) {\n        Node* temp = new Node;\n        temp->data = x;\n        temp->next = top;\n        top = temp;\n    }\n\n    char pop() {\n        if(top == NULL) return '\\0';\n\n        Node* temp = top;\n        char x = top->data;\n        top = top->next;\n        delete temp;\n        return x;\n    }\n\n    char peek() {\n        if(top == NULL) return '\\0';\n        return top->data;\n    }\n\n    bool empty() {\n        return top == NULL;\n    }\n};\n\nint priority(char c) {\n    if(c == '^') return 3;\n    if(c == '*' || c == '/') return 2;\n    if(c == '+' || c == '-') return 1;\n    return 0;\n}\n\nstring postfix(string s) {\n    Stack st;\n    string ans = \"\";\n\n    for(char c : s) {\n        if(isalnum(c))\n            ans += c;\n\n        else if(c == '(')\n            st.push(c);\n\n        else if(c == ')') {\n            while(!st.empty() && st.peek() != '(')\n                ans += st.pop();\n            st.pop();\n        }\n\n        else {\n            while(!st.empty() && priority(st.peek()) >= priority(c))\n                ans += st.pop();\n            st.push(c);\n        }\n    }\n\n    while(!st.empty())\n        ans += st.pop();\n\n    return ans;\n}\n\nstring prefix(string s) {\n    reverse(s.begin(), s.end());\n\n    for(int i = 0; i < s.length(); i++) {\n        if(s[i] == '(') s[i] = ')';\n        else if(s[i] == ')') s[i] = '(';\n    }\n\n    string ans = postfix(s);\n    reverse(ans.begin(), ans.end());\n\n    return ans;\n}\n\nint main() {\n    string s;\n\n    cout << \"Enter Infix Expression: \";\n    cin >> s;\n\n    cout << \"Postfix: \" << postfix(s);\n    cout << \"\\nPrefix: \" << prefix(s);\n\n    return 0;\n}\n", "py": null}, {"id": 3, "code": "P3", "title": "Circular Queue Using Array", "heading": "Assignment 3: Circular Queue", "aim": "Implement Circular Queue using a fixed-size array and handle queue full and empty conditions.", "bullets": ["Insertion (Enqueue) with circular wrap-around and full-queue check.", "Deletion (Dequeue) with empty-queue check.", "Display all elements in queue order."], "tags": ["circular queue", "queue", "array", "enqueue", "dequeue", "fifo", "overflow", "underflow"], "cppFile": "p3.txt", "pyFile": null, "cpp": "#include <iostream>\nusing namespace std;\n\n#define SIZE 5\n\nclass Queue {\n    int arr[SIZE];\n    int front, rear;\n\npublic:\n    Queue() {\n        front = rear = -1;\n    }\n\n    void enqueue(int x) {\n        if((rear + 1) % SIZE == front) {\n            cout << \"Queue is Full\\n\";\n            return;\n        }\n\n        if(front == -1)\n            front = 0;\n\n        rear = (rear + 1) % SIZE;\n        arr[rear] = x;\n\n        cout << \"Inserted: \" << x << endl;\n    }\n\n    void dequeue() {\n        if(front == -1) {\n            cout << \"Queue is Empty\\n\";\n            return;\n        }\n\n        cout << \"Deleted: \" << arr[front] << endl;\n\n        if(front == rear)\n            front = rear = -1;\n        else\n            front = (front + 1) % SIZE;\n    }\n\n    void display() {\n        if(front == -1) {\n            cout << \"Queue is Empty\\n\";\n            return;\n        }\n\n        int i = front;\n\n        cout << \"Queue: \";\n        while(true) {\n            cout << arr[i] << \" \";\n\n            if(i == rear)\n                break;\n\n            i = (i + 1) % SIZE;\n        }\n        cout << endl;\n    }\n};\n\nint main() {\n    Queue q;\n    int ch, x;\n\n    do {\n        cout << \"\\n1.Enqueue\";\n        cout << \"\\n2.Dequeue\";\n        cout << \"\\n3.Display\";\n        cout << \"\\n4.Exit\";\n        cout << \"\\nEnter choice: \";\n        cin >> ch;\n\n        switch(ch) {\n            case 1:\n                cout << \"Enter value: \";\n                cin >> x;\n                q.enqueue(x);\n                break;\n\n            case 2:\n                q.dequeue();\n                break;\n\n            case 3:\n                q.display();\n                break;\n\n            case 4:\n                cout << \"Exiting...\";\n                break;\n\n            default:\n                cout << \"Invalid Choice\";\n        }\n\n    } while(ch != 4);\n\n    return 0;\n}\n", "py": null}, {"id": 4, "code": "P4", "title": "Binary Search Tree (All Operations)", "heading": "Assignment No 4: Binary Search Tree", "aim": "Implement a Binary Search Tree (BST) with full insertion, deletion, traversal, and structural analysis operations.", "bullets": ["Insert (with duplicate entry handling), Delete, and Search.", "Display traversals (Inorder, Preorder, Postorder) & Level-wise traversal.", "Display Depth of tree, Mirror image, and create a Copy of the tree.", "Display all parent nodes with their child nodes, and display all leaf nodes."], "tags": ["bst", "binary search tree", "tree", "insert", "delete", "search", "inorder", "preorder", "postorder", "level order", "depth", "mirror", "copy", "leaf nodes", "parent child"], "cppFile": "p4 C++.txt", "pyFile": "p4 py.txt", "cpp": "#include <iostream>\n#include <queue>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node *left, *right;\n};\n\nNode* create(int x) {\n    Node* t = new Node;\n    t->data = x;\n    t->left = t->right = NULL;\n    return t;\n}\n\n// Insert\nNode* insert(Node* root, int x) {\n    if(root == NULL) return create(x);\n\n    if(x < root->data)\n        root->left = insert(root->left, x);\n    else if(x > root->data)\n        root->right = insert(root->right, x);\n    else\n        cout << \"Duplicate value!\\n\";\n\n    return root;\n}\n\n// Search\nbool search(Node* root, int x) {\n    if(root == NULL) return false;\n    if(root->data == x) return true;\n\n    if(x < root->data)\n        return search(root->left, x);\n\n    return search(root->right, x);\n}\n\n// Delete\nNode* deleteNode(Node* root, int x) {\n    if(root == NULL) return NULL;\n\n    if(x < root->data)\n        root->left = deleteNode(root->left, x);\n\n    else if(x > root->data)\n        root->right = deleteNode(root->right, x);\n\n    else {\n        if(root->left == NULL) return root->right;\n        if(root->right == NULL) return root->left;\n\n        Node* t = root->right;\n        while(t->left != NULL)\n            t = t->left;\n\n        root->data = t->data;\n        root->right = deleteNode(root->right, t->data);\n    }\n\n    return root;\n}\n\n// Inorder Traversal\nvoid inorder(Node* root) {\n    if(root) {\n        inorder(root->left);\n        cout << root->data << \" \";\n        inorder(root->right);\n    }\n}\n\n// Preorder Traversal\nvoid preorder(Node* root) {\n    if(root) {\n        cout << root->data << \" \";\n        preorder(root->left);\n        preorder(root->right);\n    }\n}\n\n// Postorder Traversal\nvoid postorder(Node* root) {\n    if(root) {\n        postorder(root->left);\n        postorder(root->right);\n        cout << root->data << \" \";\n    }\n}\n\n// Depth\nint depth(Node* root) {\n    if(root == NULL) return 0;\n\n    int l = depth(root->left);\n    int r = depth(root->right);\n\n    return 1 + max(l, r);\n}\n\n// Mirror\nvoid mirror(Node* root) {\n    if(root) {\n        swap(root->left, root->right);\n        mirror(root->left);\n        mirror(root->right);\n    }\n}\n\n// Copy Tree\nNode* copyTree(Node* root) {\n    if(root == NULL) return NULL;\n\n    Node* t = create(root->data);\n    t->left = copyTree(root->left);\n    t->right = copyTree(root->right);\n\n    return t;\n}\n\n// Parent and Children\nvoid parents(Node* root) {\n    if(root) {\n        if(root->left || root->right) {\n            cout << root->data << \" -> \";\n            if(root->left) cout << root->left->data << \" \";\n            if(root->right) cout << root->right->data;\n            cout << endl;\n        }\n\n        parents(root->left);\n        parents(root->right);\n    }\n}\n\n// Leaf Nodes\nvoid leaves(Node* root) {\n    if(root) {\n        if(!root->left && !root->right)\n            cout << root->data << \" \";\n\n        leaves(root->left);\n        leaves(root->right);\n    }\n}\n\n// Level Order\nvoid levelOrder(Node* root) {\n    if(!root) return;\n\n    queue<Node*> q;\n    q.push(root);\n\n    while(!q.empty()) {\n        Node* t = q.front();\n        q.pop();\n\n        cout << t->data << \" \";\n\n        if(t->left) q.push(t->left);\n        if(t->right) q.push(t->right);\n    }\n}\n\nint main() {\n    Node* root = NULL;\n    Node* copy = NULL;\n    int ch, x;\n\n    do {\n        cout << \"\\n\\n1.Insert\";\n        cout << \"\\n2.Delete\";\n        cout << \"\\n3.Search\";\n        cout << \"\\n4.Traversal\";\n        cout << \"\\n5.Depth\";\n        cout << \"\\n6.Mirror\";\n        cout << \"\\n7.Copy Tree\";\n        cout << \"\\n8.Parent-Child\";\n        cout << \"\\n9.Leaf Nodes\";\n        cout << \"\\n10.Level Order\";\n        cout << \"\\n11.Exit\";\n        cout << \"\\nEnter choice: \";\n        cin >> ch;\n\n        switch(ch) {\n            case 1:\n                cout << \"Enter value: \";\n                cin >> x;\n                root = insert(root, x);\n                break;\n\n            case 2:\n                cout << \"Enter value: \";\n                cin >> x;\n                root = deleteNode(root, x);\n                cout << \"Deleted if present.\\n\";\n                break;\n\n            case 3:\n                cout << \"Enter value: \";\n                cin >> x;\n                if(search(root, x))\n                    cout << \"Found\\n\";\n                else\n                    cout << \"Not Found\\n\";\n                break;\n\n            case 4:\n                cout << \"Inorder: \";\n                inorder(root);\n                cout << \"\\nPreorder: \";\n                preorder(root);\n                cout << \"\\nPostorder: \";\n                postorder(root);\n                break;\n\n            case 5:\n                cout << \"Depth: \" << depth(root);\n                break;\n\n            case 6:\n                mirror(root);\n                cout << \"Tree Mirrored\\n\";\n                break;\n\n            case 7:\n                copy = copyTree(root);\n                cout << \"Tree Copied\\n\";\n                cout << \"Copied Tree: \";\n                inorder(copy);\n                break;\n\n            case 8:\n                parents(root);\n                break;\n\n            case 9:\n                cout << \"Leaf Nodes: \";\n                leaves(root);\n                break;\n\n            case 10:\n                cout << \"Level Order: \";\n                levelOrder(root);\n                break;\n\n            case 11:\n                cout << \"Exiting...\";\n                break;\n\n            default:\n                cout << \"Invalid Choice\";\n        }\n\n    } while(ch != 11);\n\n    return 0;\n}\n", "py": "import copy\nfrom collections import deque\n\nclass Node:\n    def __init__(self, data):\n        self.data = data\n        self.left = None\n        self.right = None\n\nclass BST:\n    def __init__(self):\n        self.root = None\n\n    # Insert\n    def insert(self, root, x):\n        if root is None:\n            return Node(x)\n\n        if x < root.data:\n            root.left = self.insert(root.left, x)\n        elif x > root.data:\n            root.right = self.insert(root.right, x)\n        else:\n            print(\"Duplicate value!\")\n\n        return root\n\n    # Search\n    def search(self, root, x):\n        if root is None:\n            return False\n        if root.data == x:\n            return True\n        if x < root.data:\n            return self.search(root.left, x)\n        return self.search(root.right, x)\n\n    # Delete\n    def delete(self, root, x):\n        if root is None:\n            return None\n\n        if x < root.data:\n            root.left = self.delete(root.left, x)\n        elif x > root.data:\n            root.right = self.delete(root.right, x)\n        else:\n            if root.left is None:\n                return root.right\n            if root.right is None:\n                return root.left\n\n            temp = root.right\n            while temp.left:\n                temp = temp.left\n\n            root.data = temp.data\n            root.right = self.delete(root.right, temp.data)\n\n        return root\n\n    # Inorder\n    def inorder(self, root):\n        if root:\n            self.inorder(root.left)\n            print(root.data, end=\" \")\n            self.inorder(root.right)\n\n    # Preorder\n    def preorder(self, root):\n        if root:\n            print(root.data, end=\" \")\n            self.preorder(root.left)\n            self.preorder(root.right)\n\n    # Postorder\n    def postorder(self, root):\n        if root:\n            self.postorder(root.left)\n            self.postorder(root.right)\n            print(root.data, end=\" \")\n\n    # Depth\n    def depth(self, root):\n        if root is None:\n            return 0\n        return 1 + max(self.depth(root.left),\n                       self.depth(root.right))\n\n    # Mirror\n    def mirror(self, root):\n        if root:\n            root.left, root.right = root.right, root.left\n            self.mirror(root.left)\n            self.mirror(root.right)\n\n    # Copy Tree\n    def copy_tree(self, root):\n        return copy.deepcopy(root)\n\n    # Parent and Children\n    def parents(self, root):\n        if root:\n            if root.left or root.right:\n                print(root.data, \"->\",\n                      root.left.data if root.left else \"\",\n                      root.right.data if root.right else \"\")\n            self.parents(root.left)\n            self.parents(root.right)\n\n    # Leaf Nodes\n    def leaves(self, root):\n        if root:\n            if root.left is None and root.right is None:\n                print(root.data, end=\" \")\n            self.leaves(root.left)\n            self.leaves(root.right)\n\n    # Level Order\n    def level_order(self, root):\n        if root is None:\n            return\n\n        q = deque([root])\n\n        while q:\n            node = q.popleft()\n            print(node.data, end=\" \")\n\n            if node.left:\n                q.append(node.left)\n            if node.right:\n                q.append(node.right)\n\n\n# Main Program\nbst = BST()\nroot = None\ncopied = None\n\nwhile True:\n    print(\"\\n\\n1.Insert\")\n    print(\"2.Delete\")\n    print(\"3.Search\")\n    print(\"4.Traversal\")\n    print(\"5.Depth\")\n    print(\"6.Mirror\")\n    print(\"7.Copy Tree\")\n    print(\"8.Parent-Child\")\n    print(\"9.Leaf Nodes\")\n    print(\"10.Level Order\")\n    print(\"11.Exit\")\n\n    ch = int(input(\"Enter choice: \"))\n\n    if ch == 1:\n        x = int(input(\"Enter value: \"))\n        root = bst.insert(root, x)\n\n    elif ch == 2:\n        x = int(input(\"Enter value: \"))\n        root = bst.delete(root, x)\n        print(\"Deleted if present\")\n\n    elif ch == 3:\n        x = int(input(\"Enter value: \"))\n        if bst.search(root, x):\n            print(\"Found\")\n        else:\n            print(\"Not Found\")\n\n    elif ch == 4:\n        print(\"Inorder: \", end=\"\")\n        bst.inorder(root)\n        print(\"\\nPreorder: \", end=\"\")\n        bst.preorder(root)\n        print(\"\\nPostorder: \", end=\"\")\n        bst.postorder(root)\n\n    elif ch == 5:\n        print(\"Depth:\", bst.depth(root))\n\n    elif ch == 6:\n        bst.mirror(root)\n        print(\"Tree Mirrored\")\n\n    elif ch == 7:\n        copied = bst.copy_tree(root)\n        print(\"Tree Copied\")\n        bst.inorder(copied)\n\n    elif ch == 8:\n        bst.parents(root)\n\n    elif ch == 9:\n        print(\"Leaf Nodes: \", end=\"\")\n        bst.leaves(root)\n\n    elif ch == 10:\n        print(\"Level Order: \", end=\"\")\n        bst.level_order(root)\n\n    elif ch == 11:\n        print(\"Exiting...\")\n        break\n\n    else:\n        print(\"Invalid Choice\")\n"}, {"id": 5, "code": "P5", "title": "Graph & Minimum Spanning Tree (Prim's & Kruskal's)", "heading": "Assignment No 5: Graph — Minimum Spanning Tree", "aim": "Represent a college campus graph (departments/buildings as nodes and distances as weighted edges) and find its Minimum Spanning Tree.", "bullets": ["Add campus buildings (nodes) and weighted distances (edges).", "Display the campus graph using adjacency representation.", "Find Minimum Spanning Tree using Prim's Algorithm.", "Find Minimum Spanning Tree using Kruskal's Algorithm (Disjoint Set / Union-Find)."], "tags": ["graph", "mst", "minimum spanning tree", "prim", "kruskal", "campus", "adjacency list", "weighted graph", "union find"], "cppFile": "p5 C++.txt", "pyFile": "p5 py.txt", "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nclass Graph {\n    vector<string> nodes;\n    vector<vector<pair<int,int>>> adj;\n    vector<tuple<int,int,int>> edges;\n\npublic:\n\n    // Add Building\n    void addBuilding(string name) {\n        nodes.push_back(name);\n        adj.push_back({});\n        cout << \"Building Added\\n\";\n    }\n\n    // Add Distance\n    void addDistance(int u, int v, int w) {\n        adj[u].push_back({v,w});\n        adj[v].push_back({u,w});\n        edges.push_back({w,u,v});\n        cout << \"Distance Added\\n\";\n    }\n\n    // Display Graph\n    void display() {\n        for(int i = 0; i < nodes.size(); i++) {\n            cout << nodes[i] << \" -> \";\n\n            for(auto x : adj[i])\n                cout << nodes[x.first] << \"(\" << x.second << \") \";\n\n            cout << endl;\n        }\n    }\n\n    // Prim's Algorithm\n    void prim() {\n        int n = nodes.size();\n        if(n == 0) {\n            cout << \"Graph is Empty\\n\";\n            return;\n        }\n\n        vector<bool> visited(n, false);\n        visited[0] = true;\n\n        int total = 0, count = 0;\n\n        while(count < n-1) {\n            int min = 99999, u = -1, v = -1;\n\n            for(int i = 0; i < n; i++) {\n                if(visited[i]) {\n                    for(auto x : adj[i]) {\n                        if(!visited[x.first] && x.second < min) {\n                            min = x.second;\n                            u = i;\n                            v = x.first;\n                        }\n                    }\n                }\n            }\n\n            if(u == -1) {\n                cout << \"Graph is Disconnected\\n\";\n                return;\n            }\n\n            cout << nodes[u] << \" - \" << nodes[v]\n                 << \" : \" << min << endl;\n\n            visited[v] = true;\n            total += min;\n            count++;\n        }\n\n        cout << \"Total Distance: \" << total << endl;\n    }\n\n    // Kruskal's Algorithm\n    void kruskal() {\n        sort(edges.begin(), edges.end());\n\n        int n = nodes.size();\n        vector<int> parent(n);\n\n        for(int i = 0; i < n; i++)\n            parent[i] = i;\n\n        int total = 0, count = 0;\n\n        for(auto e : edges) {\n            int w, u, v;\n            tie(w,u,v) = e;\n\n            int a = u, b = v;\n\n            while(parent[a] != a)\n                a = parent[a];\n\n            while(parent[b] != b)\n                b = parent[b];\n\n            if(a != b) {\n                cout << nodes[u] << \" - \" << nodes[v]\n                     << \" : \" << w << endl;\n\n                parent[a] = b;\n                total += w;\n                count++;\n            }\n        }\n\n        if(count != n-1)\n            cout << \"Graph is Disconnected\\n\";\n        else\n            cout << \"Total Distance: \" << total << endl;\n    }\n};\n\nint main() {\n    Graph g;\n    int ch, u, v, w;\n    string name;\n\n    do {\n        cout << \"\\n1.Add Building\";\n        cout << \"\\n2.Add Distance\";\n        cout << \"\\n3.Display Graph\";\n        cout << \"\\n4.Prim's Algorithm\";\n        cout << \"\\n5.Kruskal's Algorithm\";\n        cout << \"\\n6.Exit\";\n        cout << \"\\nEnter choice: \";\n        cin >> ch;\n\n        switch(ch) {\n            case 1:\n                cout << \"Enter Building Name: \";\n                cin >> name;\n                g.addBuilding(name);\n                break;\n\n            case 2:\n                cout << \"Enter Building Numbers (0,1,2...): \";\n                cin >> u >> v;\n                cout << \"Enter Distance: \";\n                cin >> w;\n                g.addDistance(u,v,w);\n                break;\n\n            case 3:\n                g.display();\n                break;\n\n            case 4:\n                cout << \"\\nPrim's MST:\\n\";\n                g.prim();\n                break;\n\n            case 5:\n                cout << \"\\nKruskal's MST:\\n\";\n                g.kruskal();\n                break;\n\n            case 6:\n                cout << \"Exiting...\";\n                break;\n\n            default:\n                cout << \"Invalid Choice\";\n        }\n\n    } while(ch != 6);\n\n    return 0;\n}\n", "py": "class Graph:\n    def __init__(self):\n        self.nodes = []\n        self.edges = []\n        self.adj = {}\n\n    # Add Building\n    def add_building(self, name):\n        if name not in self.nodes:\n            self.nodes.append(name)\n            self.adj[name] = {}\n            print(\"Building Added\")\n        else:\n            print(\"Building Already Exists\")\n\n    # Add Distance\n    def add_distance(self, u, v, w):\n        if u not in self.adj or v not in self.adj:\n            print(\"Building Not Found\")\n            return\n\n        self.adj[u][v] = w\n        self.adj[v][u] = w\n        self.edges.append((w, u, v))\n        print(\"Distance Added\")\n\n    # Display Graph\n    def display(self):\n        for u in self.nodes:\n            print(u, \"->\", self.adj[u])\n\n    # Prim's Algorithm\n    def prim(self):\n        if not self.nodes:\n            print(\"Graph is Empty\")\n            return\n\n        visited = set()\n        total = 0\n        start = self.nodes[0]\n        visited.add(start)\n\n        while len(visited) < len(self.nodes):\n            minimum = None\n\n            for u in visited:\n                for v, w in self.adj[u].items():\n                    if v not in visited:\n                        if minimum is None or w < minimum[2]:\n                            minimum = (u, v, w)\n\n            if minimum is None:\n                print(\"Graph is Disconnected\")\n                return\n\n            u, v, w = minimum\n            print(u, \"-\", v, \":\", w, \"meters\")\n            visited.add(v)\n            total += w\n\n        print(\"Total Distance:\", total, \"meters\")\n\n    # Kruskal's Algorithm\n    def kruskal(self):\n        parent = {v: v for v in self.nodes}\n\n        def find(x):\n            if parent[x] != x:\n                parent[x] = find(parent[x])\n            return parent[x]\n\n        total = 0\n        count = 0\n\n        for w, u, v in sorted(self.edges):\n            x = find(u)\n            y = find(v)\n\n            if x != y:\n                print(u, \"-\", v, \":\", w, \"meters\")\n                parent[x] = y\n                total += w\n                count += 1\n\n        if count != len(self.nodes) - 1:\n            print(\"Graph is Disconnected\")\n        else:\n            print(\"Total Distance:\", total, \"meters\")\n\n\n# Main Program\ng = Graph()\n\nwhile True:\n    print(\"\\n1.Add Building\")\n    print(\"2.Add Distance\")\n    print(\"3.Display Graph\")\n    print(\"4.Prim's Algorithm\")\n    print(\"5.Kruskal's Algorithm\")\n    print(\"6.Exit\")\n\n    ch = int(input(\"Enter choice: \"))\n\n    if ch == 1:\n        name = input(\"Enter building name: \")\n        g.add_building(name)\n\n    elif ch == 2:\n        u = input(\"Enter first building: \")\n        v = input(\"Enter second building: \")\n        w = int(input(\"Enter distance: \"))\n        g.add_distance(u, v, w)\n\n    elif ch == 3:\n        g.display()\n\n    elif ch == 4:\n        print(\"\\nPrim's MST:\")\n        g.prim()\n\n    elif ch == 5:\n        print(\"\\nKruskal's MST:\")\n        g.kruskal()\n\n    elif ch == 6:\n        break\n\n    else:\n        print(\"Invalid Choice\")\n"}, {"id": 6, "code": "P6", "title": "Heap Sort (Max-Heap)", "heading": "Assignment 6: Heap Sort", "aim": "Design and implement the Heap Sort algorithm to efficiently sort an array of integers in ascending order using a Max-Heap.", "bullets": ["Build Max-Heap in-place using heapify().", "Repeatedly extract the maximum element and restore heap property.", "Time complexity O(n log n) and O(1) auxiliary space."], "tags": ["heap sort", "max heap", "heapify", "sorting", "array", "in-place"], "cppFile": "p6 C++.txt", "pyFile": "p6 py.txt", "cpp": "#include <iostream>\nusing namespace std;\n\n// Heapify function\nvoid heapify(int arr[], int n, int i) {\n    int largest = i;\n    int l = 2 * i + 1;\n    int r = 2 * i + 2;\n\n    if(l < n && arr[l] > arr[largest])\n        largest = l;\n\n    if(r < n && arr[r] > arr[largest])\n        largest = r;\n\n    if(largest != i) {\n        swap(arr[i], arr[largest]);\n        heapify(arr, n, largest);\n    }\n}\n\n// Heap Sort\nvoid heapSort(int arr[], int n) {\n\n    // Build Max Heap\n    for(int i = n/2 - 1; i >= 0; i--)\n        heapify(arr, n, i);\n\n    // Extract elements\n    for(int i = n-1; i > 0; i--) {\n        swap(arr[0], arr[i]);\n        heapify(arr, i, 0);\n    }\n}\n\n// Display array\nvoid display(int arr[], int n) {\n    for(int i = 0; i < n; i++)\n        cout << arr[i] << \" \";\n    cout << endl;\n}\n\nint main() {\n    int arr[] = {9, 4, 3, 8, 10, 2, 5};\n    int n = sizeof(arr) / sizeof(arr[0]);\n\n    cout << \"Original Array: \";\n    display(arr, n);\n\n    heapSort(arr, n);\n\n    cout << \"Sorted Array: \";\n    display(arr, n);\n\n    return 0;\n}\n", "py": "# Heapify function\ndef heapify(arr, n, i):\n    largest = i\n    l = 2 * i + 1\n    r = 2 * i + 2\n\n    if l < n and arr[l] > arr[largest]:\n        largest = l\n\n    if r < n and arr[r] > arr[largest]:\n        largest = r\n\n    if largest != i:\n        arr[i], arr[largest] = arr[largest], arr[i]\n        heapify(arr, n, largest)\n\n\n# Heap Sort function\ndef heapSort(arr):\n    n = len(arr)\n\n    # Build Max Heap\n    for i in range(n // 2 - 1, -1, -1):\n        heapify(arr, n, i)\n\n    # Sort the array\n    for i in range(n - 1, 0, -1):\n        arr[0], arr[i] = arr[i], arr[0]\n        heapify(arr, i, 0)\n\n\n# Display array\ndef display(arr):\n    for i in arr:\n        print(i, end=\" \")\n    print()\n\n\n# Main program\narr = [9, 4, 3, 8, 10, 2, 5]\n\nprint(\"Original Array:\")\ndisplay(arr)\n\nheapSort(arr)\n\nprint(\"Sorted Array:\")\ndisplay(arr)\n"}, {"id": 7, "code": "P7", "title": "Divide & Conquer: Merge Sort (Online Orders)", "heading": "Assignment 7: Divide and Conquer (Merge Sort)", "aim": "Sort online orders by estimated delivery time in minutes using Merge Sort so the delivery system prioritizes quicker deliveries first.", "bullets": ["Add online orders with Order ID and delivery time (minutes).", "Sort orders in ascending order of delivery time using Merge Sort.", "Display sorted delivery priority list."], "tags": ["merge sort", "divide and conquer", "online orders", "delivery time", "sorting", "recursion"], "cppFile": "p7 C++.txt", "pyFile": "p7 py.txt", "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nstruct Order {\n    string id;\n    int delivery_time;\n};\n\n// Merge two sorted halves\nvoid merge(vector<Order>& arr, int low, int mid, int high) {\n    vector<Order> temp;\n\n    int i = low;\n    int j = mid + 1;\n\n    while(i <= mid && j <= high) {\n        if(arr[i].delivery_time <= arr[j].delivery_time) {\n            temp.push_back(arr[i]);\n            i++;\n        }\n        else {\n            temp.push_back(arr[j]);\n            j++;\n        }\n    }\n\n    while(i <= mid) {\n        temp.push_back(arr[i]);\n        i++;\n    }\n\n    while(j <= high) {\n        temp.push_back(arr[j]);\n        j++;\n    }\n\n    for(int k = 0; k < temp.size(); k++) {\n        arr[low + k] = temp[k];\n    }\n}\n\n// Merge Sort\nvoid mergeSort(vector<Order>& arr, int low, int high) {\n    if(low < high) {\n        int mid = (low + high) / 2;\n\n        mergeSort(arr, low, mid);\n        mergeSort(arr, mid + 1, high);\n\n        merge(arr, low, mid, high);\n    }\n}\n\n// Display Orders\nvoid display(vector<Order> arr) {\n    if(arr.empty()) {\n        cout << \"No orders to display.\\n\";\n        return;\n    }\n\n    cout << \"\\n--- Online Orders ---\\n\";\n\n    for(int i = 0; i < arr.size(); i++) {\n        cout << i + 1 << \". Order ID: \" << arr[i].id;\n        cout << \", Delivery Time: \"\n             << arr[i].delivery_time << \" minutes\\n\";\n    }\n}\n\nint main() {\n    vector<Order> orders;\n    int choice, time;\n    string id;\n\n    do {\n        cout << \"\\n--- Online Delivery System ---\";\n        cout << \"\\n1. Add Order\";\n        cout << \"\\n2. Display Orders\";\n        cout << \"\\n3. Sort Orders\";\n        cout << \"\\n4. Exit\";\n\n        cout << \"\\nEnter choice: \";\n        cin >> choice;\n\n        switch(choice) {\n            case 1:\n                cout << \"Enter Order ID: \";\n                cin >> id;\n\n                cout << \"Enter Delivery Time: \";\n                cin >> time;\n\n                if(time < 0) {\n                    cout << \"Invalid delivery time.\\n\";\n                }\n                else {\n                    orders.push_back({id, time});\n                    cout << \"Order Added Successfully.\\n\";\n                }\n                break;\n\n            case 2:\n                display(orders);\n                break;\n\n            case 3:\n                if(orders.empty()) {\n                    cout << \"No orders to sort.\\n\";\n                }\n                else {\n                    mergeSort(orders, 0, orders.size() - 1);\n                    cout << \"Orders Sorted Successfully.\\n\";\n                    display(orders);\n                }\n                break;\n\n            case 4:\n                cout << \"Exiting Program...\";\n                break;\n\n            default:\n                cout << \"Invalid Choice.\\n\";\n        }\n\n    } while(choice != 4);\n\n    return 0;\n}\n", "py": "# Merge Sort function\ndef merge_sort(arr):\n    if len(arr) > 1:\n\n        mid = len(arr) // 2\n\n        left = arr[:mid]\n        right = arr[mid:]\n\n        merge_sort(left)\n        merge_sort(right)\n\n        i = j = k = 0\n\n        # Merge two halves\n        while i < len(left) and j < len(right):\n\n            if left[i]['delivery_time'] <= right[j]['delivery_time']:\n                arr[k] = left[i]\n                i += 1\n            else:\n                arr[k] = right[j]\n                j += 1\n\n            k += 1\n\n        # Copy remaining left elements\n        while i < len(left):\n            arr[k] = left[i]\n            i += 1\n            k += 1\n\n        # Copy remaining right elements\n        while j < len(right):\n            arr[k] = right[j]\n            j += 1\n            k += 1\n\n\n# Display orders\ndef display_orders(orders):\n    if not orders:\n        print(\"No orders to display.\")\n        return\n\n    print(\"\\n--- Online Orders ---\")\n\n    for i, order in enumerate(orders, 1):\n        print(i, \". Order ID:\", order['id'],\n              \", Delivery Time:\", order['delivery_time'], \"minutes\")\n\n\n# Main program\norders = []\n\nwhile True:\n\n    print(\"\\n--- Online Delivery System ---\")\n    print(\"1. Add Order\")\n    print(\"2. Display Orders\")\n    print(\"3. Sort Orders\")\n    print(\"4. Exit\")\n\n    choice = input(\"Enter your choice: \")\n\n    if choice == '1':\n\n        order_id = input(\"Enter Order ID: \")\n\n        try:\n            time = int(input(\"Enter Delivery Time: \"))\n\n            if time < 0:\n                print(\"Invalid delivery time.\")\n            else:\n                orders.append({\n                    'id': order_id,\n                    'delivery_time': time\n                })\n                print(\"Order Added Successfully.\")\n\n        except ValueError:\n            print(\"Please enter a valid integer.\")\n\n    elif choice == '2':\n        display_orders(orders)\n\n    elif choice == '3':\n\n        if not orders:\n            print(\"No orders to sort.\")\n        else:\n            merge_sort(orders)\n            print(\"Orders Sorted Successfully.\")\n            display_orders(orders)\n\n    elif choice == '4':\n        print(\"Exiting Program.\")\n        break\n\n    else:\n        print(\"Invalid Choice.\")\n"}, {"id": 8, "code": "P8", "title": "Greedy Algorithm: Fractional Knapsack (Shipping)", "heading": "Assignment 8: Greedy Algorithm (Fractional Knapsack)", "aim": "Maximize shipping profit for a truck with limited weight capacity by choosing parcels (fully or partially) using the Fractional Knapsack strategy.", "bullets": ["Add parcels with ID, weight, and profit; set truck capacity.", "Sort parcels by profit-to-weight ratio in descending order.", "Select whole or fractional parcels greedily to maximize total profit."], "tags": ["greedy", "fractional knapsack", "knapsack", "shipping", "parcels", "profit", "weight ratio", "optimization"], "cppFile": "p8 C++.txt", "pyFile": "p8 py.txt", "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nstruct Parcel {\n    string id;\n    float weight, profit;\n};\n\n// Compare profit-to-weight ratio\nbool compare(Parcel a, Parcel b) {\n    return (a.profit / a.weight) > (b.profit / b.weight);\n}\n\n// Fractional Knapsack\nvoid fractionalKnapsack(vector<Parcel> parcels, float capacity) {\n\n    sort(parcels.begin(), parcels.end(), compare);\n\n    float totalProfit = 0;\n\n    cout << \"\\nSelected Parcels:\\n\";\n\n    for(int i = 0; i < parcels.size(); i++) {\n\n        if(capacity <= 0)\n            break;\n\n        if(parcels[i].weight <= capacity) {\n\n            cout << \"Parcel \" << parcels[i].id;\n            cout << \" | Weight: \" << parcels[i].weight;\n            cout << \" kg | Profit: Rs. \" << parcels[i].profit << endl;\n\n            totalProfit += parcels[i].profit;\n            capacity -= parcels[i].weight;\n        }\n        else {\n\n            float fraction = capacity / parcels[i].weight;\n            float profit = parcels[i].profit * fraction;\n\n            cout << \"Parcel \" << parcels[i].id;\n            cout << \" | Weight Taken: \" << capacity;\n            cout << \" kg | Profit: Rs. \" << profit << endl;\n\n            totalProfit += profit;\n            capacity = 0;\n        }\n    }\n\n    cout << \"\\nMaximum Profit: Rs. \" << totalProfit << endl;\n}\n\nint main() {\n\n    vector<Parcel> parcels;\n    float capacity = 0;\n    int choice;\n\n    do {\n        cout << \"\\n--- Shipping Optimization Menu ---\";\n        cout << \"\\n1. Add Parcel\";\n        cout << \"\\n2. Set Truck Capacity\";\n        cout << \"\\n3. View All Parcels\";\n        cout << \"\\n4. Calculate Maximum Profit\";\n        cout << \"\\n5. Exit\";\n\n        cout << \"\\nEnter choice: \";\n        cin >> choice;\n\n        switch(choice) {\n\n            case 1: {\n                Parcel p;\n\n                cout << \"Enter Parcel ID: \";\n                cin >> p.id;\n\n                cout << \"Enter Weight: \";\n                cin >> p.weight;\n\n                cout << \"Enter Profit: \";\n                cin >> p.profit;\n\n                if(p.weight <= 0 || p.profit <= 0) {\n                    cout << \"Weight and profit must be positive.\\n\";\n                }\n                else {\n                    parcels.push_back(p);\n                    cout << \"Parcel Added Successfully.\\n\";\n                }\n                break;\n            }\n\n            case 2:\n                cout << \"Enter Truck Capacity: \";\n                cin >> capacity;\n\n                if(capacity <= 0) {\n                    cout << \"Capacity must be positive.\\n\";\n                    capacity = 0;\n                }\n                else {\n                    cout << \"Capacity Set Successfully.\\n\";\n                }\n                break;\n\n            case 3:\n                if(parcels.empty()) {\n                    cout << \"No Parcels Available.\\n\";\n                }\n                else {\n                    cout << \"\\n--- Parcel List ---\\n\";\n\n                    for(int i = 0; i < parcels.size(); i++) {\n                        cout << \"ID: \" << parcels[i].id;\n                        cout << \" | Weight: \" << parcels[i].weight;\n                        cout << \" kg | Profit: Rs. \";\n                        cout << parcels[i].profit << endl;\n                    }\n                }\n                break;\n\n            case 4:\n                if(capacity <= 0) {\n                    cout << \"Please Set Truck Capacity First.\\n\";\n                }\n                else if(parcels.empty()) {\n                    cout << \"No Parcels Available.\\n\";\n                }\n                else {\n                    fractionalKnapsack(parcels, capacity);\n                }\n                break;\n\n            case 5:\n                cout << \"Exiting Program.\\n\";\n                break;\n\n            default:\n                cout << \"Invalid Choice.\\n\";\n        }\n\n    } while(choice != 5);\n\n    return 0;\n}\n", "py": "# Fractional Knapsack Function\ndef fractional_knapsack(parcels, capacity):\n\n    # Sort parcels by profit/weight ratio\n    parcels = sorted(\n        parcels,\n        key=lambda x: x['profit'] / x['weight'],\n        reverse=True\n    )\n\n    total_profit = 0\n\n    print(\"\\nSelected Parcels:\")\n\n    for p in parcels:\n\n        if capacity <= 0:\n            break\n\n        if p['weight'] <= capacity:\n\n            print(\"Parcel:\", p['id'],\n                  \"| Weight:\", p['weight'],\n                  \"kg | Profit:\", p['profit'])\n\n            total_profit += p['profit']\n            capacity -= p['weight']\n\n        else:\n\n            fraction = capacity / p['weight']\n            profit = p['profit'] * fraction\n\n            print(\"Parcel:\", p['id'],\n                  \"| Weight Taken:\", capacity,\n                  \"kg | Profit:\", round(profit, 2))\n\n            total_profit += profit\n            capacity = 0\n\n    print(\"\\nMaximum Profit:\", round(total_profit, 2))\n\n\n# Main Program\nparcels = []\ncapacity = 0\n\nwhile True:\n\n    print(\"\\n--- Shipping Optimization Menu ---\")\n    print(\"1. Add Parcel\")\n    print(\"2. Set Truck Capacity\")\n    print(\"3. View All Parcels\")\n    print(\"4. Calculate Maximum Profit\")\n    print(\"5. Exit\")\n\n    choice = input(\"Enter your choice: \")\n\n    if choice == '1':\n\n        pid = input(\"Enter Parcel ID: \")\n\n        try:\n            weight = float(input(\"Enter Weight: \"))\n            profit = float(input(\"Enter Profit: \"))\n\n            if weight <= 0 or profit <= 0:\n                print(\"Weight and profit must be positive.\")\n            else:\n                parcels.append({\n                    'id': pid,\n                    'weight': weight,\n                    'profit': profit\n                })\n\n                print(\"Parcel Added Successfully.\")\n\n        except ValueError:\n            print(\"Invalid Input.\")\n\n    elif choice == '2':\n\n        try:\n            capacity = float(input(\"Enter Truck Capacity: \"))\n\n            if capacity <= 0:\n                print(\"Capacity must be positive.\")\n                capacity = 0\n            else:\n                print(\"Capacity Set Successfully.\")\n\n        except ValueError:\n            print(\"Invalid Input.\")\n\n    elif choice == '3':\n\n        if not parcels:\n            print(\"No Parcels Available.\")\n\n        else:\n            print(\"\\n--- Parcel List ---\")\n\n            for p in parcels:\n                print(\"ID:\", p['id'],\n                      \"| Weight:\", p['weight'],\n                      \"kg | Profit:\", p['profit'])\n\n    elif choice == '4':\n\n        if capacity <= 0:\n            print(\"Please Set Truck Capacity First.\")\n\n        elif not parcels:\n            print(\"No Parcels Available.\")\n\n        else:\n            fractional_knapsack(parcels, capacity)\n\n    elif choice == '5':\n        print(\"Exiting Program.\")\n        break\n\n    else:\n        print(\"Invalid Choice.\")\n"}, {"id": 9, "code": "P9", "title": "String Processing: Naive String Matching", "heading": "Assignment No 9: String Processing — Naive String Matching", "aim": "Find all starting indices i in a text string (length n) where substring text[i:i+m] matches a given pattern (length m) using the Naive String Matching algorithm.", "bullets": ["Slide pattern over text from index 0 to n - m.", "Handle edge cases (empty pattern m = 0, pattern longer than text m > n).", "Print all matching starting indices and matched substrings."], "tags": ["string matching", "naive string matching", "pattern search", "substring", "text processing"], "cppFile": "p9 C++.txt", "pyFile": "p9 py.txt", "cpp": "#include <iostream>\n#include <vector>\n#include <string>\nusing namespace std;\n\n// Naive String Matching\nvector<int> naiveStringMatch(string text, string pattern) {\n\n    int n = text.length();\n    int m = pattern.length();\n\n    vector<int> positions;\n\n    if(m == 0) {\n        for(int i = 0; i <= n; i++)\n            positions.push_back(i);\n\n        return positions;\n    }\n\n    if(m > n)\n        return positions;\n\n    for(int i = 0; i <= n - m; i++) {\n\n        bool match = true;\n\n        for(int j = 0; j < m; j++) {\n\n            if(text[i + j] != pattern[j]) {\n                match = false;\n                break;\n            }\n        }\n\n        if(match)\n            positions.push_back(i);\n    }\n\n    return positions;\n}\n\nint main() {\n\n    string text, pattern;\n\n    cout << \"Enter the text: \";\n    getline(cin, text);\n\n    cout << \"Enter the pattern: \";\n    getline(cin, pattern);\n\n    vector<int> result = naiveStringMatch(text, pattern);\n\n    if(result.empty()) {\n        cout << \"\\nPattern not found in the text.\";\n    }\n    else {\n        cout << \"\\nPattern found at indices: \";\n\n        for(int i : result) {\n            cout << i << \" \";\n        }\n\n        cout << endl;\n\n        for(int i : result) {\n            cout << \"text[\" << i << \":\" << i + pattern.length()\n                 << \"] = \" << text.substr(i, pattern.length())\n                 << endl;\n        }\n    }\n\n    return 0;\n}\n", "py": "# Naive String Matching Function\ndef naive_string_match(text, pattern):\n\n    n = len(text)\n    m = len(pattern)\n\n    positions = []\n\n    if m == 0:\n        return list(range(n + 1))\n\n    if m > n:\n        return positions\n\n    for i in range(n - m + 1):\n\n        match = True\n\n        for j in range(m):\n\n            if text[i + j] != pattern[j]:\n                match = False\n                break\n\n        if match:\n            positions.append(i)\n\n    return positions\n\n\n# Main Program\nprint(\"=== Naive String Matching Algorithm ===\")\n\ntext = input(\"Enter the text: \")\npattern = input(\"Enter the pattern: \")\n\nresult = naive_string_match(text, pattern)\n\nif result:\n\n    print(\"\\nPattern found at indices:\", result)\n\n    for idx in result:\n        print(\"text[{}:{}] = {}\".format(\n            idx, idx + len(pattern),\n            text[idx:idx + len(pattern)]\n        ))\n\nelse:\n    print(\"\\nPattern not found in the text.\")\n"}, {"id": 10, "code": "P10", "title": "AI Search: Maze Navigation (BFS & A*)", "heading": "Assignment No 10: AI Search Algorithm (Maze Navigation)", "aim": "Design and implement a maze navigation system that finds an optimal path from Start (S) to Goal (G) in static and dynamic mazes using AI search algorithms.", "bullets": ["Solve maze using Breadth-First Search (BFS) for shortest unweighted path.", "Solve maze using A* Search with Manhattan distance heuristic.", "Support dynamic maze modification (add/remove walls) and visualize path with '*'."], "tags": ["ai search", "maze", "bfs", "a*", "astar", "a star", "pathfinding", "heuristic", "manhattan", "dynamic maze"], "cppFile": "p10 C++.txt", "pyFile": "p10 py.txt", "cpp": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <cmath>\n#include <algorithm>\nusing namespace std;\n\nint dx[] = {0, 0, 1, -1};\nint dy[] = {1, -1, 0, 0};\n\n// Display Maze with Path\nvoid printMaze(vector<string> maze, vector<pair<int,int>> path) {\n\n    for(auto p : path) {\n        int x = p.first;\n        int y = p.second;\n\n        if(maze[x][y] != 'S' && maze[x][y] != 'G')\n            maze[x][y] = '*';\n    }\n\n    for(auto row : maze)\n        cout << row << endl;\n}\n\n// BFS Algorithm\nvector<pair<int,int>> bfs(vector<string> maze,\n                           pair<int,int> start,\n                           pair<int,int> goal) {\n\n    int n = maze.size();\n    int m = maze[0].size();\n\n    queue<pair<int,int>> q;\n    vector<vector<bool>> visited(n, vector<bool>(m, false));\n\n    vector<vector<pair<int,int>>> parent(\n        n, vector<pair<int,int>>(m, {-1,-1})\n    );\n\n    q.push(start);\n    visited[start.first][start.second] = true;\n\n    while(!q.empty()) {\n\n        auto current = q.front();\n        q.pop();\n\n        int x = current.first;\n        int y = current.second;\n\n        if(current == goal)\n            break;\n\n        for(int i = 0; i < 4; i++) {\n\n            int nx = x + dx[i];\n            int ny = y + dy[i];\n\n            if(nx >= 0 && nx < n && ny >= 0 && ny < m &&\n               maze[nx][ny] != '#' && !visited[nx][ny]) {\n\n                visited[nx][ny] = true;\n                parent[nx][ny] = current;\n\n                q.push({nx,ny});\n            }\n        }\n    }\n\n    vector<pair<int,int>> path;\n\n    if(!visited[goal.first][goal.second])\n        return path;\n\n    pair<int,int> current = goal;\n\n    while(current != start) {\n        path.push_back(current);\n        current = parent[current.first][current.second];\n    }\n\n    path.push_back(start);\n    reverse(path.begin(), path.end());\n\n    return path;\n}\n\n// Heuristic Function\nint heuristic(pair<int,int> a, pair<int,int> b) {\n    return abs(a.first - b.first) + abs(a.second - b.second);\n}\n\n// A* Algorithm\nvector<pair<int,int>> astar(vector<string> maze,\n                             pair<int,int> start,\n                             pair<int,int> goal) {\n\n    int n = maze.size();\n    int m = maze[0].size();\n\n    const int INF = 999999;\n\n    vector<vector<int>> g(n, vector<int>(m, INF));\n\n    vector<vector<pair<int,int>>> parent(\n        n, vector<pair<int,int>>(m, {-1,-1})\n    );\n\n    // Priority Queue\n    priority_queue<\n        tuple<int,int,int,int>,\n        vector<tuple<int,int,int,int>>,\n        greater<tuple<int,int,int,int>>\n    > pq;\n\n    g[start.first][start.second] = 0;\n\n    pq.push({\n        heuristic(start, goal), 0,\n        start.first, start.second\n    });\n\n    while(!pq.empty()) {\n\n        auto top = pq.top();\n        pq.pop();\n\n        int cost = get<1>(top);\n        int x = get<2>(top);\n        int y = get<3>(top);\n\n        if(cost != g[x][y])\n            continue;\n\n        if(make_pair(x,y) == goal)\n            break;\n\n        for(int i = 0; i < 4; i++) {\n\n            int nx = x + dx[i];\n            int ny = y + dy[i];\n\n            if(nx >= 0 && nx < n && ny >= 0 && ny < m &&\n               maze[nx][ny] != '#') {\n\n                int newCost = cost + 1;\n\n                if(newCost < g[nx][ny]) {\n\n                    g[nx][ny] = newCost;\n                    parent[nx][ny] = {x,y};\n\n                    int f = newCost +\n                    heuristic({nx,ny}, goal);\n\n                    pq.push({f, newCost, nx, ny});\n                }\n            }\n        }\n    }\n\n    vector<pair<int,int>> path;\n\n    if(g[goal.first][goal.second] == INF)\n        return path;\n\n    pair<int,int> current = goal;\n\n    while(current != start) {\n        path.push_back(current);\n        current = parent[current.first][current.second];\n    }\n\n    path.push_back(start);\n    reverse(path.begin(), path.end());\n\n    return path;\n}\n\n// Main Function\nint main() {\n\n    int rows, cols;\n\n    cout << \"Maze Navigation System\\n\";\n\n    cout << \"Enter number of rows: \";\n    cin >> rows;\n\n    cout << \"Enter number of columns: \";\n    cin >> cols;\n\n    vector<string> maze(rows);\n\n    pair<int,int> start, goal;\n\n    cout << \"\\nEnter maze row by row:\\n\";\n    cout << \"S = Start, G = Goal, # = Wall, . = Path\\n\";\n\n    for(int i = 0; i < rows; i++) {\n        cin >> maze[i];\n\n        if(maze[i].length() != cols) {\n            cout << \"Invalid row length.\\n\";\n            return 0;\n        }\n\n        for(int j = 0; j < cols; j++) {\n\n            if(maze[i][j] == 'S')\n                start = {i,j};\n\n            if(maze[i][j] == 'G')\n                goal = {i,j};\n        }\n    }\n\n    while(true) {\n\n        cout << \"\\n--- Menu ---\";\n        cout << \"\\n1. Solve using BFS\";\n        cout << \"\\n2. Solve using A*\";\n        cout << \"\\n3. Modify Maze\";\n        cout << \"\\n4. Exit\";\n\n        int choice;\n        cout << \"\\nEnter choice: \";\n        cin >> choice;\n\n        if(choice == 1) {\n\n            cout << \"\\nSolving using BFS...\\n\";\n\n            vector<pair<int,int>> path = bfs(maze, start, goal);\n\n            if(path.empty())\n                cout << \"No Path Found.\\n\";\n            else\n                printMaze(maze, path);\n        }\n\n        else if(choice == 2) {\n\n            cout << \"\\nSolving using A*...\\n\";\n\n            vector<pair<int,int>> path = astar(maze, start, goal);\n\n            if(path.empty())\n                cout << \"No Path Found.\\n\";\n            else\n                printMaze(maze, path);\n        }\n\n        else if(choice == 3) {\n\n            int r, c;\n            char val;\n\n            cout << \"Enter row index: \";\n            cin >> r;\n\n            cout << \"Enter column index: \";\n            cin >> c;\n\n            if(r < 0 || r >= rows || c < 0 || c >= cols) {\n                cout << \"Invalid position.\\n\";\n                continue;\n            }\n\n            if(maze[r][c] == 'S' || maze[r][c] == 'G') {\n                cout << \"Cannot modify Start or Goal.\\n\";\n            }\n            else {\n                cout << \"Enter new value (# or .): \";\n                cin >> val;\n\n                if(val == '#' || val == '.') {\n                    maze[r][c] = val;\n                    cout << \"Maze Updated Successfully.\\n\";\n                }\n                else {\n                    cout << \"Invalid value.\\n\";\n                }\n            }\n\n            printMaze(maze, {});\n        }\n\n        else if(choice == 4) {\n            cout << \"Exiting Program.\\n\";\n            break;\n        }\n\n        else {\n            cout << \"Invalid Choice.\\n\";\n        }\n    }\n\n    return 0;\n}\n", "py": "from collections import deque\nimport heapq\n\n# Directions: Right, Left, Down, Up\nDIRS = [(0,1), (0,-1), (1,0), (-1,0)]\n\n\n# Display Maze\ndef print_maze(maze, path):\n\n    maze_copy = [row[:] for row in maze]\n\n    for x, y in path:\n        if maze_copy[x][y] not in ('S', 'G'):\n            maze_copy[x][y] = '*'\n\n    for row in maze_copy:\n        print(' '.join(row))\n\n\n# BFS Algorithm\ndef bfs(maze, start, goal):\n\n    n = len(maze)\n    m = len(maze[0])\n\n    queue = deque([start])\n    visited = {start}\n    parent = {}\n\n    while queue:\n\n        x, y = queue.popleft()\n\n        if (x, y) == goal:\n            path = []\n\n            while (x, y) != start:\n                path.append((x, y))\n                x, y = parent[(x, y)]\n\n            path.append(start)\n            return path[::-1]\n\n        for dx, dy in DIRS:\n\n            nx = x + dx\n            ny = y + dy\n\n            if (0 <= nx < n and 0 <= ny < m and\n                maze[nx][ny] != '#' and (nx, ny) not in visited):\n\n                visited.add((nx, ny))\n                parent[(nx, ny)] = (x, y)\n                queue.append((nx, ny))\n\n    return None\n\n\n# Heuristic Function\ndef heuristic(a, b):\n    return abs(a[0] - b[0]) + abs(a[1] - b[1])\n\n\n# A* Algorithm\ndef astar(maze, start, goal):\n\n    n = len(maze)\n    m = len(maze[0])\n\n    pq = [(heuristic(start, goal), 0, start)]\n\n    parent = {}\n    g_score = {start: 0}\n\n    while pq:\n\n        f, g, current = heapq.heappop(pq)\n\n        if g != g_score[current]:\n            continue\n\n        if current == goal:\n\n            path = []\n\n            while current != start:\n                path.append(current)\n                current = parent[current]\n\n            path.append(start)\n            return path[::-1]\n\n        x, y = current\n\n        for dx, dy in DIRS:\n\n            nx = x + dx\n            ny = y + dy\n\n            if (0 <= nx < n and 0 <= ny < m and\n                maze[nx][ny] != '#'):\n\n                neighbor = (nx, ny)\n                new_cost = g + 1\n\n                if new_cost < g_score.get(neighbor, float('inf')):\n\n                    g_score[neighbor] = new_cost\n                    parent[neighbor] = current\n\n                    f = new_cost + heuristic(neighbor, goal)\n\n                    heapq.heappush(pq, (f, new_cost, neighbor))\n\n    return None\n\n\n# Main Program\nprint(\"Maze Navigation System\")\n\nrows = int(input(\"Enter number of rows: \"))\ncols = int(input(\"Enter number of columns: \"))\n\nmaze = []\nstart = None\ngoal = None\n\nprint(\"\\nEnter maze row by row:\")\nprint(\"S = Start, G = Goal, # = Wall, . = Path\")\n\nfor i in range(rows):\n\n    row = list(input(\"Row {}: \".format(i + 1)))\n\n    if len(row) != cols:\n        print(\"Invalid row length.\")\n        exit()\n\n    maze.append(row)\n\n    for j in range(cols):\n\n        if row[j] == 'S':\n            start = (i, j)\n\n        elif row[j] == 'G':\n            goal = (i, j)\n\n\nif start is None or goal is None:\n    print(\"Maze must contain S and G.\")\n    exit()\n\n\nwhile True:\n\n    print(\"\\n--- Menu ---\")\n    print(\"1. Solve using BFS\")\n    print(\"2. Solve using A*\")\n    print(\"3. Modify Maze\")\n    print(\"4. Exit\")\n\n    choice = input(\"Enter choice: \")\n\n    if choice == '1':\n\n        print(\"\\nSolving using BFS...\")\n\n        path = bfs(maze, start, goal)\n\n        if path:\n            print_maze(maze, path)\n        else:\n            print(\"No Path Found.\")\n\n    elif choice == '2':\n\n        print(\"\\nSolving using A*...\")\n\n        path = astar(maze, start, goal)\n\n        if path:\n            print_maze(maze, path)\n        else:\n            print(\"No Path Found.\")\n\n    elif choice == '3':\n\n        print(\"\\nModify Maze\")\n\n        r = int(input(\"Enter row index: \"))\n        c = int(input(\"Enter column index: \"))\n\n        if r < 0 or r >= rows or c < 0 or c >= cols:\n            print(\"Invalid position.\")\n\n        elif maze[r][c] in ('S', 'G'):\n            print(\"Cannot modify Start or Goal.\")\n\n        else:\n            val = input(\"Enter new value (# or .): \")\n\n            if val in ('#', '.'):\n                maze[r][c] = val\n                print(\"Maze Updated Successfully.\")\n                print_maze(maze, [])\n            else:\n                print(\"Invalid value.\")\n\n    elif choice == '4':\n\n        print(\"Exiting Program.\")\n        break\n\n    else:\n        print(\"Invalid Choice.\")\n"}];
+
+    const state = {
+      query: "",
+      searchCode: false,
+      globalLang: "all",   // "all" | "cpp" | "py"
+      layout: "stacked",   // "stacked" | "split"
+      cardLang: {},        // per-card override: "both" | "cpp" | "py"
+      theme: localStorage.getItem("dsa_hub_theme") || "dark",
+    };
+
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const searchCodeToggle = document.getElementById("searchCodeToggle");
+    const navList = document.getElementById("navList");
+    const mobileChips = document.getElementById("mobileChips");
+    const cardsContainer = document.getElementById("cardsContainer");
+    const statusText = document.getElementById("statusText");
+    const sidebarCount = document.getElementById("sidebarCount");
+    const themeToggle = document.getElementById("themeToggle");
+    const topFab = document.getElementById("topFab");
+    const toast = document.getElementById("toast");
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("dsa_hub_theme", theme);
+      themeToggle.textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function highlightSyntax(code, lang) {
+      const pattern =
+        lang === "cpp"
+          ? /\/\*[\s\S]*?\*\/|\/\/[^\n]*|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|^[ \t]*#[^\n]*|\b(?:int|float|double|char|bool|void|string|struct|class|public|private|return|if|else|for|while|do|switch|case|default|break|continue|new|delete|using|namespace|std|true|false|NULL|nullptr|auto|const|sizeof|vector|pair|tuple|queue|priority_queue|greater|abs|max|min|swap|tie|make_pair|get|cout|cin|endl|getline)\b|\b\d+(?:\.\d+)?\b/gm
+          : /"{3}[\s\S]*?"{3}|'{3}[\s\S]*?'{3}|#[^\n]*|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\b(?:def|class|return|if|elif|else|for|while|break|continue|in|not|and|or|is|None|True|False|import|from|as|try|except|pass|lambda|global|with|yield|raise|print|input|len|range|int|float|str|list|dict|set|tuple|enumerate|sorted|max|min|abs|round|exit|self)\b|\b\d+(?:\.\d+)?\b/gm;
+
+      let out = "";
+      let lastIdx = 0;
+      let match;
+
+      while ((match = pattern.exec(code)) !== null) {
+        if (match.index > lastIdx) {
+          out += escapeHtml(code.slice(lastIdx, match.index));
+        }
+
+        const tok = match[0];
+        let cls = "tok-kw";
+
+        if (lang === "cpp") {
+          if (tok.startsWith("//") || tok.startsWith("/*")) cls = "tok-com";
+          else if (tok.startsWith('"') || tok.startsWith("'")) cls = "tok-str";
+          else if (/^[ \t]*#/.test(tok)) cls = "tok-prep";
+          else if (/^\d/.test(tok)) cls = "tok-num";
+        } else {
+          if (tok.startsWith("#")) cls = "tok-com";
+          else if (tok.startsWith('"') || tok.startsWith("'")) cls = "tok-str";
+          else if (/^\d/.test(tok)) cls = "tok-num";
+        }
+
+        out += `<span class="${cls}">${escapeHtml(tok)}</span>`;
+        lastIdx = pattern.lastIndex;
+      }
+
+      if (lastIdx < code.length) {
+        out += escapeHtml(code.slice(lastIdx));
+      }
+
+      return out;
+    }
+
+    function renderCodeLines(code, lang) {
+      const trimmed = code.replace(/\n$/, "");
+      const highlighted = highlightSyntax(trimmed, lang);
+      const lines = highlighted.split("\n");
+      const rows = lines
+        .map(
+          (line, idx) =>
+            `<tr><td class="ln">${idx + 1}</td><td class="lc">${line || " "}</td></tr>`
+        )
+        .join("");
+      return `<table class="code-table"><tbody>${rows}</tbody></table>`;
+    }
+
+    function highlightText(text, query) {
+      if (!query || !query.trim()) return escapeHtml(text);
+      const terms = query.trim().split(/\s+/).filter(Boolean);
+      if (!terms.length) return escapeHtml(text);
+      const escapedTerms = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+      const re = new RegExp(`(${escapedTerms.join("|")})`, "gi");
+      let out = "";
+      let lastIdx = 0;
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        if (m[0].length === 0) break;
+        if (m.index > lastIdx) out += escapeHtml(text.slice(lastIdx, m.index));
+        out += `<mark>${escapeHtml(m[0])}</mark>`;
+        lastIdx = re.lastIndex;
+      }
+      if (lastIdx < text.length) out += escapeHtml(text.slice(lastIdx));
+      return out;
+    }
+
+    function matchesQuery(p, query) {
+      const q = query.trim().toLowerCase();
+      if (!q) return true;
+      const terms = q.split(/\s+/).filter(Boolean);
+      const parts = [
+        String(p.id),
+        p.code,
+        `assignment ${p.id}`,
+        `practical ${p.id}`,
+        p.title,
+        p.heading,
+        p.aim,
+        p.bullets.join(" "),
+        p.tags.join(" "),
+      ];
+      if (state.searchCode) {
+        parts.push(p.cpp || "", p.py || "");
+      }
+      const haystack = parts.join("\n").toLowerCase();
+      return terms.every((t) => haystack.includes(t));
+    }
+
+    function matchesGlobalLang(p) {
+      if (state.globalLang === "py") return Boolean(p.py);
+      return true;
+    }
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    async function copyText(text, btn) {
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          ok = true;
+        }
+      } catch (_) {}
+
+      if (!ok) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          ok = document.execCommand("copy");
+        } catch (_) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+      }
+
+      if (ok) {
+        const orig = btn.innerHTML;
+        btn.classList.add("copied");
+        btn.innerHTML = "&#10003; Copied!";
+        showToast("Code copied to clipboard");
+        setTimeout(() => {
+          btn.classList.remove("copied");
+          btn.innerHTML = orig;
+        }, 1500);
+      } else {
+        showToast("Copy failed — select code manually");
+      }
+    }
+
+    function getVisibleLanguages(p) {
+      const hasPy = Boolean(p.py);
+      if (state.globalLang === "cpp") return ["cpp"];
+      if (state.globalLang === "py") return hasPy ? ["py"] : [];
+      const override = state.cardLang[p.id] || "both";
+      if (!hasPy || override === "cpp") return ["cpp"];
+      if (override === "py") return ["py"];
+      return ["cpp", "py"];
+    }
+
+    function jumpToPractical(id) {
+      const p = PRACTICALS.find((item) => item.id === id);
+      if (!p) return;
+
+      if (!matchesQuery(p, state.query) || !matchesGlobalLang(p)) {
+        state.query = "";
+        searchInput.value = "";
+        clearSearchBtn.classList.remove("visible");
+        if (state.globalLang === "py" && !p.py) {
+          state.globalLang = "all";
+          syncControlButtons();
+        }
+        render();
+      }
+
+      const el = document.getElementById(`p-${id}`);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function renderSidebar(visibleIds) {
+      navList.innerHTML = PRACTICALS.map((p) => {
+        const isMatch = visibleIds.has(p.id);
+        return `
+          <li>
+            <button class="nav-item ${isMatch ? "" : "dimmed"}" data-jump="${p.id}">
+              <span class="nav-num">${String(p.id).padStart(2, "0")}</span>
+              <span class="nav-title">${escapeHtml(p.title)}</span>
+              <span class="nav-langs">
+                <span class="dot-lang dot-cpp">C++</span>
+                ${p.py ? '<span class="dot-lang dot-py">Py</span>' : ""}
+              </span>
+            </button>
+          </li>
+        `;
+      }).join("");
+
+      mobileChips.innerHTML = PRACTICALS.map(
+        (p) => `<button class="chip" data-jump="${p.id}">P${p.id} &middot; ${escapeHtml(p.title.split("(")[0].trim())}</button>`
+      ).join("");
+
+      sidebarCount.textContent = `${visibleIds.size} / ${PRACTICALS.length}`;
+    }
+
+    function buildCodePanel(p, lang) {
+      const isCpp = lang === "cpp";
+      const code = isCpp ? p.cpp : p.py;
+      const lines = code.replace(/\n$/, "").split("\n").length;
+      const fileLabel = isCpp ? p.cppFile : p.pyFile;
+      const label = isCpp ? "C++" : "Python";
+
+      return `
+        <div class="code-box ${isCpp ? "cpp-box" : "py-box"}">
+          <div class="code-header">
+            <div class="code-header-left">
+              <span class="lang-pill ${isCpp ? "cpp" : "py"}">${label}</span>
+              <span class="file-label" title="${escapeHtml(fileLabel)}">${escapeHtml(fileLabel)}</span>
+              <span class="line-count">${lines} lines</span>
+            </div>
+            <div class="code-actions">
+              <button class="copy-btn" data-copy-id="${p.id}" data-copy-lang="${lang}">
+                Copy ${label}
+              </button>
+            </div>
+          </div>
+          <div class="code-scroll">
+            <pre><code>${renderCodeLines(code, lang)}</code></pre>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const filtered = PRACTICALS.filter(
+        (p) => matchesQuery(p, state.query) && matchesGlobalLang(p)
+      );
+      const visibleIds = new Set(filtered.map((p) => p.id));
+      renderSidebar(visibleIds);
+
+      if (state.query.trim()) {
+        statusText.textContent = `Found ${filtered.length} of ${PRACTICALS.length} practicals matching "${state.query.trim()}"`;
+      } else if (state.globalLang === "cpp") {
+        statusText.textContent = `Showing C++ code for all 10 practicals`;
+      } else if (state.globalLang === "py") {
+        statusText.textContent = `Showing Python code for Practicals 4 to 10 (Practicals 1\u20133 are C++ only)`;
+      } else {
+        statusText.textContent = `Showing all 10 practicals (P1\u2013P3 C++ only, P4\u2013P10 C++ & Python)`;
+      }
+
+      if (filtered.length === 0) {
+        cardsContainer.innerHTML = `
+          <div class="empty-state">
+            <h3>No matching practical found</h3>
+            <p>Nothing matched <strong>${escapeHtml(state.query)}</strong>.</p>
+            <button class="seg-btn active" id="resetEmptyBtn" style="padding:8px 16px; border-radius:9px;">Reset Search &amp; Filters</button>
+          </div>
+        `;
+        document.getElementById("resetEmptyBtn").addEventListener("click", () => {
+          state.query = "";
+          state.globalLang = "all";
+          searchInput.value = "";
+          clearSearchBtn.classList.remove("visible");
+          syncControlButtons();
+          render();
+        });
+        return;
+      }
+
+      cardsContainer.innerHTML = filtered
+        .map((p) => {
+          const langs = getVisibleLanguages(p);
+          const isSplit = state.layout === "split" && langs.length === 2;
+          const activeCardLang = state.cardLang[p.id] || "both";
+
+          const cardLangSwitcher =
+            p.py && state.globalLang === "all"
+              ? `
+              <div class="seg-group" role="group" aria-label="Card language view">
+                <button class="seg-btn ${activeCardLang === "both" ? "active" : ""}" data-card-lang="${p.id}:both">Both</button>
+                <button class="seg-btn ${activeCardLang === "cpp" ? "active" : ""}" data-card-lang="${p.id}:cpp">C++</button>
+                <button class="seg-btn ${activeCardLang === "py" ? "active" : ""}" data-card-lang="${p.id}:py">Python</button>
+              </div>
+            `
+              : "";
+
+          return `
+            <article class="card" id="p-${p.id}">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <div class="card-meta">
+                    <span class="badge-num">Assignment ${String(p.id).padStart(2, "0")}</span>
+                    <span class="badge-lang badge-cpp">C++</span>
+                    ${p.py ? '<span class="badge-lang badge-py">Python</span>' : '<span class="badge-lang" style="color:var(--text-dim);border-color:var(--border);">C++ Only</span>'}
+                  </div>
+                  <h2 class="card-title">${highlightText(p.title, state.query)}</h2>
+                  <p class="card-subtitle">${highlightText(p.heading, state.query)}</p>
+                </div>
+                ${cardLangSwitcher}
+              </div>
+
+              <div class="card-aim">
+                <p><strong>Aim:</strong> ${highlightText(p.aim, state.query)}</p>
+                <ul class="aim-bullets">
+                  ${p.bullets.map((b) => `<li>${highlightText(b, state.query)}</li>`).join("")}
+                </ul>
+              </div>
+
+              <div class="code-grid ${isSplit ? "split" : ""}">
+                ${langs.map((lang) => buildCodePanel(p, lang)).join("")}
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function syncControlButtons() {
+      document.querySelectorAll("#globalLangGroup .seg-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === state.globalLang);
+      });
+      document.querySelectorAll("#layoutGroup .seg-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.layout === state.layout);
+      });
+    }
+
+    // Event Listeners
+    searchInput.addEventListener("input", (e) => {
+      state.query = e.target.value;
+      clearSearchBtn.classList.toggle("visible", state.query.length > 0);
+      render();
+    });
+
+    searchCodeToggle.addEventListener("change", (e) => {
+      state.searchCode = e.target.checked;
+      render();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      state.query = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.remove("visible");
+      searchInput.focus();
+      render();
+    });
+
+    document.getElementById("globalLangGroup").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-lang]");
+      if (!btn) return;
+      state.globalLang = btn.dataset.lang;
+      syncControlButtons();
+      render();
+    });
+
+    document.getElementById("layoutGroup").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-layout]");
+      if (!btn) return;
+      state.layout = btn.dataset.layout;
+      syncControlButtons();
+      render();
+    });
+
+    themeToggle.addEventListener("click", () => {
+      applyTheme(state.theme === "dark" ? "light" : "dark");
+    });
+
+    document.addEventListener("click", (e) => {
+      const jumpBtn = e.target.closest("[data-jump]");
+      if (jumpBtn) {
+        jumpToPractical(Number(jumpBtn.dataset.jump));
+        return;
+      }
+
+      const cardLangBtn = e.target.closest("[data-card-lang]");
+      if (cardLangBtn) {
+        const [idStr, mode] = cardLangBtn.dataset.cardLang.split(":");
+        state.cardLang[Number(idStr)] = mode;
+        render();
+        return;
+      }
+
+      const copyBtn = e.target.closest("[data-copy-id]");
+      if (copyBtn) {
+        const id = Number(copyBtn.dataset.copyId);
+        const lang = copyBtn.dataset.copyLang;
+        const p = PRACTICALS.find((item) => item.id === id);
+        if (p && p[lang]) {
+          copyText(p[lang], copyBtn);
+        }
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement !== searchInput) {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      } else if (e.key === "Escape" && document.activeElement === searchInput) {
+        if (state.query) {
+          state.query = "";
+          searchInput.value = "";
+          clearSearchBtn.classList.remove("visible");
+          render();
+        } else {
+          searchInput.blur();
+        }
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      topFab.classList.toggle("show", window.scrollY > 380);
+    });
+
+    topFab.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Init
+    applyTheme(state.theme);
+    render();
+  </script>
+</body>
+</html>
