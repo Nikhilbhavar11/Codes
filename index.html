@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OOP Practicals Hub — Fast Code Reference (Java)</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --bg-elevated: #111827;
+      --bg-card: #141b29;
+      --bg-code: #0d131f;
+      --bg-hover: #1c2638;
+      --border: #243044;
+      --border-strong: #334155;
+      --text: #e6edf7;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --java: #fb923c;
+      --java-bg: rgba(251, 146, 60, 0.14);
+      --java-border: rgba(251, 146, 60, 0.35);
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.16);
+      --hit-line: rgba(250, 204, 21, 0.10);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+
+      /* Syntax tokens (Dark) */
+      --tok-kw: #ff7b72;
+      --tok-str: #a5d6ff;
+      --tok-num: #79c0ff;
+      --tok-com: #6e7f98;
+      --tok-prep: #d2a8ff;
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-code: #f8fafc;
+      --bg-hover: #eef2f7;
+      --border: #dce3ec;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --java: #c2410c;
+      --java-bg: rgba(234, 88, 12, 0.1);
+      --java-border: rgba(234, 88, 12, 0.3);
+      --success: #15803d;
+      --success-bg: rgba(22, 163, 74, 0.12);
+      --hit-line: rgba(250, 204, 21, 0.18);
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+
+      /* Syntax tokens (Light) */
+      --tok-kw: #cf222e;
+      --tok-str: #0a3069;
+      --tok-num: #0550ae;
+      --tok-com: #6e7781;
+      --tok-prep: #8250df;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: 8px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Search */
+    .search-wrap {
+      position: relative;
+      flex: 1 1 320px;
+      max-width: 600px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 76px 9px 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-code);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-dim);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-shortcut {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+    }
+
+    .clear-btn {
+      display: none;
+      border: none;
+      background: var(--bg-hover);
+      color: var(--text-muted);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-btn.visible {
+      display: inline-flex;
+    }
+
+    .clear-btn:hover {
+      color: var(--text);
+    }
+
+    /* Toolbar Controls */
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover {
+      color: var(--text);
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-code);
+      color: var(--text-muted);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    /* Mobile Quick Chips */
+    .mobile-chips {
+      display: none;
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 0 20px 10px;
+      overflow-x: auto;
+      gap: 6px;
+      scrollbar-width: none;
+    }
+
+    .mobile-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--bg-code);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    /* Workspace Layout */
+    .shell {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 82px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      max-height: calc(100vh - 104px);
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 8px 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-item {
+      width: 100%;
+      text-align: left;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 9px;
+      padding: 8px 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13px;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-hover);
+      color: var(--text);
+    }
+
+    .nav-item.active {
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+      color: var(--text);
+    }
+
+    .nav-item.dimmed {
+      opacity: 0.35;
+    }
+
+    .nav-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 6px;
+      padding: 1px 6px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .nav-title {
+      flex: 1;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .nav-langs {
+      display: flex;
+      gap: 3px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .dot-lang {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .dot-java {
+      color: var(--java);
+      background: var(--java-bg);
+    }
+
+    /* Main Content */
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      min-width: 0;
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+      padding: 2px 4px;
+    }
+
+    .status-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12.5px;
+    }
+
+    .code-search-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      color: var(--text-muted);
+    }
+
+    .code-search-toggle input {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Practical Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title-group {
+      flex: 1 1 420px;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .badge-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .badge-lang {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .badge-java {
+      color: var(--java);
+      background: var(--java-bg);
+      border-color: var(--java-border);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .card-subtitle {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .card-aim {
+      padding: 12px 20px;
+      background: color-mix(in srgb, var(--bg-code) 65%, transparent);
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+
+    .card-aim p {
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+
+    .aim-bullets {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-muted);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 4px 18px;
+    }
+
+    .aim-bullets li {
+      margin: 0;
+    }
+
+    /* Code Grid */
+    .code-grid {
+      padding: 16px 20px 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .code-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-code);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      border-top: 3px solid var(--java);
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 14px;
+      background: color-mix(in srgb, var(--bg-elevated) 85%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .code-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .lang-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      padding: 2px 8px;
+      border-radius: 6px;
+      color: var(--java);
+      background: var(--java-bg);
+    }
+
+    .file-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .line-count {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+
+    .code-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .copy-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .copy-btn.copied {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .code-scroll {
+      overflow: auto;
+      max-height: 560px;
+      padding: 12px 0;
+    }
+
+    pre {
+      margin: 0;
+      font-family: "Cascadia Code", "Fira Code", Consolas, "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      tab-size: 4;
+    }
+
+    .code-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .hit-line {
+      background: var(--hit-line);
+    }
+
+    .ln {
+      width: 1%;
+      min-width: 42px;
+      padding: 0 12px 0 14px;
+      text-align: right;
+      color: var(--text-dim);
+      user-select: none;
+      -webkit-user-select: none;
+      vertical-align: top;
+      font-size: 12px;
+      opacity: 0.7;
+    }
+
+    .lc {
+      padding: 0 16px 0 6px;
+      white-space: pre;
+    }
+
+    /* Syntax Highlighting */
+    .tok-kw { color: var(--tok-kw); font-weight: 600; }
+    .tok-str { color: var(--tok-str); }
+    .tok-num { color: var(--tok-num); }
+    .tok-com { color: var(--tok-com); font-style: italic; }
+    .tok-prep { color: var(--tok-prep); }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: 16px;
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100;
+      background: var(--bg-elevated);
+      border: 1px solid var(--success);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.18s, transform 0.18s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .top-fab {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 90;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .top-fab.show {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    mark {
+      background: rgba(250, 204, 21, 0.28);
+      color: inherit;
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+
+    @media (max-width: 1040px) {
+      .shell {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+      .mobile-chips {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner {
+        padding: 10px 14px;
+      }
+      .shell {
+        padding: 14px;
+      }
+      .card-header, .card-aim, .code-grid {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      .search-shortcut .kbd {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <div class="brand-icon">OOP</div>
+        <div class="brand-text">
+          <h1>OOP Practicals Hub</h1>
+          <span>8 Practicals &middot; Java</span>
+        </div>
+      </a>
+
+      <div class="search-wrap">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="Search topic, class, keyword, or practical (e.g. complex, inheritance, p4, exception)..."
+          autocomplete="off"
+        />
+        <div class="search-shortcut">
+          <button id="clearSearchBtn" class="clear-btn" title="Clear search" aria-label="Clear search">&times;</button>
+          <span class="kbd">/</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="expandCollapseBtn" class="icon-btn" title="Toggle compact or full code height">Compact View</button>
+        <button id="themeToggle" class="icon-btn" title="Toggle Dark / Light Theme">Light Mode</button>
+      </div>
+    </div>
+
+    <div id="mobileChips" class="mobile-chips"></div>
+  </header>
+
+  <div id="top" class="shell">
+    <aside class="sidebar" aria-label="Practicals index">
+      <div class="sidebar-header">
+        <span>Practicals (1&ndash;8)</span>
+        <span id="sidebarCount">8 / 8</span>
+      </div>
+      <ul id="navList" class="nav-list"></ul>
+    </aside>
+
+    <main class="main">
+      <div class="status-bar">
+        <span id="statusText">Showing all 8 Java OOP practicals</span>
+        <div class="status-right">
+          <label class="code-search-toggle" title="Include Java source code lines when searching">
+            <input type="checkbox" id="searchCodeToggle" checked />
+            <span>Search inside code</span>
+          </label>
+          <span>Press <span class="kbd">/</span> to search</span>
+        </div>
+      </div>
+
+      <div id="cardsContainer" class="main"></div>
+    </main>
+  </div>
+
+  <button id="topFab" class="top-fab" title="Scroll to top">&uarr; Top</button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const PRACTICALS = [{"id": 1, "code": "P1", "title": "Classes and Objects (Complex Numbers)", "heading": "Practical 1: Classes and Objects", "aim": "Design a class Complex with data members for real and imaginary parts. Provide default and parameterized constructors. Perform arithmetic operations on two complex numbers.", "bullets": ["Define Complex class with real and imaginary double fields.", "Provide default and parameterized constructors to initialize values.", "Implement add(), subtract(), multiply(), and display() methods.", "Read two complex numbers from user input via Scanner in ComplexDemo."], "tags": ["classes", "objects", "complex", "constructors", "default constructor", "parameterized constructor", "addition", "subtraction", "multiplication", "arithmetic", "scanner", "ComplexDemo"], "file": "p1.txt", "javaName": "ComplexDemo.java", "codeText": "import java.util.Scanner;\n\nclass Complex {\n    double real, imaginary;\n\n    // Default constructor\n    Complex() {\n        real = 0;\n        imaginary = 0;\n    }\n\n    // Parameterized constructor\n    Complex(double r, double i) {\n        real = r;\n        imaginary = i;\n    }\n\n    void display() {\n        System.out.println(real + \" + \" + imaginary + \"i\");\n    }\n\n    // Addition\n    void add(Complex c) {\n        double r = real + c.real;\n        double i = imaginary + c.imaginary;\n\n        System.out.println(\"Addition: \" + r + \" + \" + i + \"i\");\n    }\n\n    // Subtraction\n    void subtract(Complex c) {\n        double r = real - c.real;\n        double i = imaginary - c.imaginary;\n\n        System.out.println(\"Subtraction: \" + r + \" + \" + i + \"i\");\n    }\n\n    // Multiplication\n    void multiply(Complex c) {\n        double r = real * c.real - imaginary * c.imaginary;\n        double i = real * c.imaginary + imaginary * c.real;\n\n        System.out.println(\"Multiplication: \" + r + \" + \" + i + \"i\");\n    }\n}\n\npublic class ComplexDemo {\n    public static void main(String[] args) {\n\n        Scanner sc = new Scanner(System.in);\n\n        System.out.println(\"Enter first complex number:\");\n        double r1 = sc.nextDouble();\n        double i1 = sc.nextDouble();\n\n        System.out.println(\"Enter second complex number:\");\n        double r2 = sc.nextDouble();\n        double i2 = sc.nextDouble();\n\n        Complex c1 = new Complex(r1, i1);\n        Complex c2 = new Complex(r2, i2);\n\n        c1.add(c2);\n        c1.subtract(c2);\n        c1.multiply(c2);\n\n        sc.close();\n    }\n}"}, {"id": 2, "code": "P2", "title": "Polymorphism (Publication, Book & Magazine)", "heading": "Practical 2: Polymorphism", "aim": "Identify commonalities and differences between Publication, Book and Magazine classes. Use common variables and methods. Find ordered copies of books and display total sale.", "bullets": ["Create base Publication class with title, price, copies, getData(), and saleCopy().", "Derive Book (author, orderCopies()) and Magazine (currentIssue, orderQty(), receiveIssue()).", "Override saleCopy() in both subclasses for runtime polymorphism.", "Compute total sales via Publication reference in PublicationDemo."], "tags": ["polymorphism", "method overriding", "override", "publication", "book", "magazine", "saleCopy", "orderCopies", "orderQty", "receiveIssue", "PublicationDemo"], "file": "p2.txt", "javaName": "PublicationDemo.java", "codeText": "import java.util.Scanner;\n\nclass Publication {\n    String title;\n    double price;\n    int copies;\n\n    void getData(Scanner sc) {\n        System.out.print(\"Enter title: \");\n        title = sc.nextLine();\n\n        System.out.print(\"Enter price: \");\n        price = sc.nextDouble();\n\n        System.out.print(\"Enter copies: \");\n        copies = sc.nextInt();\n        sc.nextLine();\n    }\n\n    void saleCopy() {\n        System.out.println(\"Total Sale: \" + (price * copies));\n    }\n}\n\nclass Book extends Publication {\n    String author;\n\n    void getBook(Scanner sc) {\n        getData(sc);\n\n        System.out.print(\"Enter author: \");\n        author = sc.nextLine();\n    }\n\n    void orderCopies(int n) {\n        copies += n;\n        System.out.println(\"Book copies ordered: \" + n);\n    }\n\n    @Override\n    void saleCopy() {\n        System.out.println(\"Book: \" + title);\n        System.out.println(\"Author: \" + author);\n        System.out.println(\"Total Book Sale: \" + (price * copies));\n    }\n}\n\nclass Magazine extends Publication {\n    int currentIssue;\n\n    void orderQty(int n) {\n        copies += n;\n        System.out.println(\"Magazine copies ordered: \" + n);\n    }\n\n    void receiveIssue(int issue) {\n        currentIssue = issue;\n        System.out.println(\"Current Issue: \" + currentIssue);\n    }\n\n    @Override\n    void saleCopy() {\n        System.out.println(\"Magazine: \" + title);\n        System.out.println(\"Total Magazine Sale: \" + (price * copies));\n    }\n}\n\npublic class PublicationDemo {\n    public static void main(String[] args) {\n\n        Scanner sc = new Scanner(System.in);\n\n        Book b = new Book();\n\n        System.out.println(\"Enter Book Details:\");\n        b.getBook(sc);\n\n        System.out.print(\"Enter additional copies ordered: \");\n        int n = sc.nextInt();\n\n        b.orderCopies(n);\n\n        Magazine m = new Magazine();\n\n        sc.nextLine();\n\n        System.out.println(\"\\nEnter Magazine Details:\");\n        m.getData(sc);\n\n        System.out.print(\"Enter magazine quantity ordered: \");\n        int qty = sc.nextInt();\n\n        m.orderQty(qty);\n\n        System.out.print(\"Enter current issue number: \");\n        int issue = sc.nextInt();\n\n        m.receiveIssue(issue);\n\n        System.out.println(\"\\n--- SALES DETAILS ---\");\n\n        Publication p;\n\n        p = b;\n        p.saleCopy();\n\n        p = m;\n        p.saleCopy();\n\n        sc.close();\n    }\n}"}, {"id": 3, "code": "P3", "title": "Inheritance (Employee Pay Slip System)", "heading": "Practical 3: Inheritance", "aim": "Implement inheritance for an employee management system. Create Programmer, Team Lead, Assistant Project Manager and Project Manager classes from the Employee class. Generate pay slips.", "bullets": ["Base Employee class storing name, ID, address, mail, mobile, and basic salary.", "Derive Programmer, TeamLead, AssistantProjectManager, and ProjectManager subclasses.", "Calculate DA (97%), HRA (10%), PF (12%), allowance, gross, and net salary.", "Menu-driven selection using instanceof to generate role-specific pay slips."], "tags": ["inheritance", "employee", "programmer", "team lead", "assistant project manager", "project manager", "pay slip", "payslip", "salary", "da", "hra", "pf", "instanceof", "EmployeeDemo"], "file": "p3.txt", "javaName": "EmployeeDemo.java", "codeText": "import java.util.Scanner;\n\nclass Employee {\n    String empName, address, mailId, mobileNo;\n    int empId;\n    double salary;\n\n    void getData(Scanner sc) {\n        System.out.print(\"Enter Employee Name: \");\n        empName = sc.nextLine();\n\n        System.out.print(\"Enter Employee ID: \");\n        empId = sc.nextInt();\n        sc.nextLine();\n\n        System.out.print(\"Enter Address: \");\n        address = sc.nextLine();\n\n        System.out.print(\"Enter Mail ID: \");\n        mailId = sc.nextLine();\n\n        System.out.print(\"Enter Mobile Number: \");\n        mobileNo = sc.nextLine();\n\n        System.out.print(\"Enter Basic Salary: \");\n        salary = sc.nextDouble();\n    }\n\n    void generatePaySlip(double allowance) {\n        double da = salary * 0.97;\n        double hra = salary * 0.10;\n        double pf = salary * 0.12;\n\n        double gross = salary + da + hra + allowance;\n        double net = gross - pf;\n\n        System.out.println(\"\\n------ PAY SLIP ------\");\n        System.out.println(\"Name: \" + empName);\n        System.out.println(\"Employee ID: \" + empId);\n        System.out.println(\"Address: \" + address);\n        System.out.println(\"Mail ID: \" + mailId);\n        System.out.println(\"Mobile: \" + mobileNo);\n        System.out.println(\"Basic Salary: \" + salary);\n        System.out.println(\"DA: \" + da);\n        System.out.println(\"HRA: \" + hra);\n        System.out.println(\"PF: \" + pf);\n        System.out.println(\"Allowance: \" + allowance);\n        System.out.println(\"Gross Salary: \" + gross);\n        System.out.println(\"Net Salary: \" + net);\n    }\n}\n\nclass Programmer extends Employee {\n    void paySlip() {\n        generatePaySlip(2000);\n    }\n}\n\nclass TeamLead extends Employee {\n    void paySlip() {\n        generatePaySlip(4000);\n    }\n}\n\nclass AssistantProjectManager extends Employee {\n    void paySlip() {\n        generatePaySlip(6000);\n    }\n}\n\nclass ProjectManager extends Employee {\n    void paySlip() {\n        generatePaySlip(10000);\n    }\n}\n\npublic class EmployeeDemo {\n    public static void main(String[] args) {\n\n        Scanner sc = new Scanner(System.in);\n\n        System.out.println(\"1. Programmer\");\n        System.out.println(\"2. Team Lead\");\n        System.out.println(\"3. Assistant Project Manager\");\n        System.out.println(\"4. Project Manager\");\n\n        System.out.print(\"Enter Employee Type: \");\n        int choice = sc.nextInt();\n        sc.nextLine();\n\n        Employee e;\n\n        switch (choice) {\n            case 1:\n                e = new Programmer();\n                break;\n\n            case 2:\n                e = new TeamLead();\n                break;\n\n            case 3:\n                e = new AssistantProjectManager();\n                break;\n\n            case 4:\n                e = new ProjectManager();\n                break;\n\n            default:\n                System.out.println(\"Invalid Choice\");\n                sc.close();\n                return;\n        }\n\n        e.getData(sc);\n\n        System.out.println(\"\\nEmployee Details Entered Successfully!\");\n\n        if (e instanceof Programmer)\n            ((Programmer)e).paySlip();\n\n        else if (e instanceof TeamLead)\n            ((TeamLead)e).paySlip();\n\n        else if (e instanceof AssistantProjectManager)\n            ((AssistantProjectManager)e).paySlip();\n\n        else if (e instanceof ProjectManager)\n            ((ProjectManager)e).paySlip();\n\n        sc.close();\n    }\n}"}, {"id": 4, "code": "P4", "title": "Dynamic Binding (Shape Area)", "heading": "Practical 4: Dynamic Binding", "aim": "Create a base class Shape with two double values and member functions to input data and calculate area. Derive Triangle and Rectangle classes. Implement dynamic binding.", "bullets": ["Base Shape class with two double dimensions (a, b), getData(), and area().", "Derive Triangle (0.5 * a * b) and Rectangle (a * b) overriding area().", "Use a Shape reference at runtime to invoke the selected subclass area()."], "tags": ["dynamic binding", "runtime polymorphism", "shape", "triangle", "rectangle", "area", "override", "ShapeDemo"], "file": "p4.txt", "javaName": "ShapeDemo.java", "codeText": "import java.util.Scanner;\n\nclass Shape {\n    double a, b;\n\n    void getData(Scanner sc) {\n        System.out.print(\"Enter two dimensions: \");\n        a = sc.nextDouble();\n        b = sc.nextDouble();\n    }\n\n    void area() {\n        System.out.println(\"Area of Shape\");\n    }\n}\n\nclass Triangle extends Shape {\n\n    @Override\n    void area() {\n        double result = 0.5 * a * b;\n        System.out.println(\"Area of Triangle: \" + result);\n    }\n}\n\nclass Rectangle extends Shape {\n\n    @Override\n    void area() {\n        double result = a * b;\n        System.out.println(\"Area of Rectangle: \" + result);\n    }\n}\n\npublic class ShapeDemo {\n    public static void main(String[] args) {\n\n        Scanner sc = new Scanner(System.in);\n\n        Shape s;\n\n        System.out.println(\"1. Triangle\");\n        System.out.println(\"2. Rectangle\");\n\n        System.out.print(\"Enter your choice: \");\n        int choice = sc.nextInt();\n\n        if (choice == 1) {\n            s = new Triangle();\n        }\n        else if (choice == 2) {\n            s = new Rectangle();\n        }\n        else {\n            System.out.println(\"Invalid Choice\");\n            sc.close();\n            return;\n        }\n\n        s.getData(sc);\n\n        s.area();\n\n        sc.close();\n    }\n}"}, {"id": 5, "code": "P5", "title": "Interface (Vehicle Controls)", "heading": "Practical 5: Interface", "aim": "Create an interface for vehicles. Implement common functionalities such as Gear Change, Speed Up and Apply Brakes in Bicycle, Bike and Car classes.", "bullets": ["Define Vehicle interface declaring gearChange(), speedUp(), and applyBrakes().", "Implement Vehicle in Bicycle, Bike, and Car classes.", "Demonstrate polymorphic dispatch through a Vehicle interface reference."], "tags": ["interface", "implements", "vehicle", "bicycle", "bike", "car", "gearChange", "speedUp", "applyBrakes", "VehicleDemo"], "file": "p5.txt", "javaName": "VehicleDemo.java", "codeText": "interface Vehicle {\n    void gearChange(int gear);\n    void speedUp(int speed);\n    void applyBrakes(int brake);\n}\n\nclass Bicycle implements Vehicle {\n\n    public void gearChange(int gear) {\n        System.out.println(\"Bicycle Gear: \" + gear);\n    }\n\n    public void speedUp(int speed) {\n        System.out.println(\"Bicycle Speed Increased: \" + speed);\n    }\n\n    public void applyBrakes(int brake) {\n        System.out.println(\"Bicycle Brake Applied: \" + brake);\n    }\n}\n\nclass Bike implements Vehicle {\n\n    public void gearChange(int gear) {\n        System.out.println(\"Bike Gear: \" + gear);\n    }\n\n    public void speedUp(int speed) {\n        System.out.println(\"Bike Speed Increased: \" + speed);\n    }\n\n    public void applyBrakes(int brake) {\n        System.out.println(\"Bike Brake Applied: \" + brake);\n    }\n}\n\nclass Car implements Vehicle {\n\n    public void gearChange(int gear) {\n        System.out.println(\"Car Gear: \" + gear);\n    }\n\n    public void speedUp(int speed) {\n        System.out.println(\"Car Speed Increased: \" + speed);\n    }\n\n    public void applyBrakes(int brake) {\n        System.out.println(\"Car Brake Applied: \" + brake);\n    }\n}\n\npublic class VehicleDemo {\n    public static void main(String[] args) {\n\n        Vehicle v;\n\n        System.out.println(\"--- BICYCLE ---\");\n\n        v = new Bicycle();\n        v.gearChange(2);\n        v.speedUp(20);\n        v.applyBrakes(5);\n\n        System.out.println(\"\\n--- BIKE ---\");\n\n        v = new Bike();\n        v.gearChange(3);\n        v.speedUp(60);\n        v.applyBrakes(10);\n\n        System.out.println(\"\\n--- CAR ---\");\n\n        v = new Car();\n        v.gearChange(4);\n        v.speedUp(100);\n        v.applyBrakes(20);\n    }\n}"}, {"id": 6, "code": "P6", "title": "Exception Handling (Division & Array Bounds)", "heading": "Practical 6: Exception Handling", "aim": "Handle Arithmetic Exception, Array Index Out of Bounds Exception and Number Format Exception. Accept two numbers and display their division.", "bullets": ["Parse two string inputs to integers and handle NumberFormatException.", "Perform integer division and handle ArithmeticException (divide by zero).", "Access array element by user index and handle ArrayIndexOutOfBoundsException.", "Close Scanner cleanly in a finally block."], "tags": ["exception handling", "try", "catch", "finally", "ArithmeticException", "ArrayIndexOutOfBoundsException", "NumberFormatException", "division", "ExceptionDemo"], "file": "p6.txt", "javaName": "ExceptionDemo.java", "codeText": "import java.util.Scanner;\n\npublic class ExceptionDemo {\n    public static void main(String[] args) {\n\n        Scanner sc = new Scanner(System.in);\n\n        try {\n            System.out.print(\"Enter first number: \");\n            String s1 = sc.nextLine();\n\n            System.out.print(\"Enter second number: \");\n            String s2 = sc.nextLine();\n\n            int num1 = Integer.parseInt(s1);\n            int num2 = Integer.parseInt(s2);\n\n            int result = num1 / num2;\n\n            System.out.println(\"Division: \" + result);\n\n            int arr[] = {10, 20, 30};\n\n            System.out.print(\"Enter array index: \");\n            int index = sc.nextInt();\n\n            System.out.println(\"Array Element: \" + arr[index]);\n\n        }\n\n        catch (NumberFormatException e) {\n            System.out.println(\"Error: Enter valid integer numbers.\");\n        }\n\n        catch (ArithmeticException e) {\n            System.out.println(\"Error: Cannot divide by zero.\");\n        }\n\n        catch (ArrayIndexOutOfBoundsException e) {\n            System.out.println(\"Error: Array index out of bounds.\");\n        }\n\n        finally {\n            System.out.println(\"Program Completed.\");\n            sc.close();\n        }\n    }\n}"}, {"id": 7, "code": "P7", "title": "Template / Generics (Collection Property Counter)", "heading": "Practical 7: Template (Generics)", "aim": "Implement a generic program using a collection class to count elements having specific properties such as even, odd, prime numbers and palindromes.", "bullets": ["Create bounded generic class Count<T extends Number> backed by ArrayList<T>.", "Count even, odd, prime, and palindrome numbers across elements.", "Accept dynamic user input and display collection summary in GenericDemo."], "tags": ["generics", "template", "collection", "ArrayList", "even", "odd", "prime", "palindrome", "Count", "Number", "GenericDemo"], "file": "p7.txt", "javaName": "GenericDemo.java", "codeText": "import java.util.*;\n\nclass Count<T extends Number> {\n\n    ArrayList<T> list = new ArrayList<>();\n\n    void add(T value) {\n        list.add(value);\n    }\n\n    int countEven() {\n        int count = 0;\n\n        for (T n : list) {\n            if (n.intValue() % 2 == 0)\n                count++;\n        }\n\n        return count;\n    }\n\n    int countOdd() {\n        int count = 0;\n\n        for (T n : list) {\n            if (n.intValue() % 2 != 0)\n                count++;\n        }\n\n        return count;\n    }\n\n    int countPrime() {\n        int count = 0;\n\n        for (T n : list) {\n            int num = n.intValue();\n            boolean prime = true;\n\n            if (num <= 1)\n                prime = false;\n\n            for (int i = 2; i <= num / 2; i++) {\n                if (num % i == 0) {\n                    prime = false;\n                    break;\n                }\n            }\n\n            if (prime)\n                count++;\n        }\n\n        return count;\n    }\n\n    int countPalindrome() {\n        int count = 0;\n\n        for (T n : list) {\n            int num = n.intValue();\n            int original = num;\n            int reverse = 0;\n\n            while (num > 0) {\n                int digit = num % 10;\n                reverse = reverse * 10 + digit;\n                num = num / 10;\n            }\n\n            if (original == reverse)\n                count++;\n        }\n\n        return count;\n    }\n\n    void display() {\n        System.out.println(\"Collection: \" + list);\n        System.out.println(\"Even Numbers: \" + countEven());\n        System.out.println(\"Odd Numbers: \" + countOdd());\n        System.out.println(\"Prime Numbers: \" + countPrime());\n        System.out.println(\"Palindrome Numbers: \" + countPalindrome());\n    }\n}\n\npublic class GenericDemo {\n    public static void main(String[] args) {\n\n        Scanner sc = new Scanner(System.in);\n\n        Count<Integer> c = new Count<>();\n\n        System.out.print(\"Enter number of elements: \");\n        int n = sc.nextInt();\n\n        System.out.println(\"Enter elements:\");\n\n        for (int i = 0; i < n; i++) {\n            c.add(sc.nextInt());\n        }\n\n        c.display();\n\n        sc.close();\n    }\n}"}, {"id": 8, "code": "P8", "title": "File Handling (Student Database)", "heading": "Practical 8: File Handling", "aim": "Create a student database using files. Perform the following operations:", "bullets": ["1. Create Database (add student records and save to student.dat)", "2. Display Database (load and print all saved Student objects)", "3. Delete Records (remove student record by Student ID)", "4. Update Record (modify existing student details by ID)", "5. Search Record (find and display student record by ID)"], "tags": ["file handling", "serialization", "Serializable", "ObjectOutputStream", "ObjectInputStream", "student database", "crud", "create", "display", "delete", "update", "search", "student.dat", "StudentDatabase"], "file": "p8.txt", "javaName": "StudentDatabase.java", "codeText": "import java.io.*;\nimport java.util.*;\n\nclass Student implements Serializable {\n\n    int student_id;\n    String name;\n    int roll_no;\n    String studentClass;\n    double marks;\n    String address;\n\n    Student(int id, String n, int roll, String c,\n            double m, String a) {\n\n        student_id = id;\n        name = n;\n        roll_no = roll;\n        studentClass = c;\n        marks = m;\n        address = a;\n    }\n\n    void display() {\n        System.out.println(\"\\nStudent ID: \" + student_id);\n        System.out.println(\"Name: \" + name);\n        System.out.println(\"Roll No: \" + roll_no);\n        System.out.println(\"Class: \" + studentClass);\n        System.out.println(\"Marks: \" + marks);\n        System.out.println(\"Address: \" + address);\n    }\n}\n\npublic class StudentDatabase {\n\n    static ArrayList<Student> list = new ArrayList<>();\n\n    static String file = \"student.dat\";\n\n    static Scanner sc = new Scanner(System.in);\n\n    // Save records\n    static void saveData() {\n        try {\n            ObjectOutputStream out =\n                new ObjectOutputStream(new FileOutputStream(file));\n\n            out.writeObject(list);\n            out.close();\n\n        }\n        catch (Exception e) {\n            System.out.println(e);\n        }\n    }\n\n    // Load records\n    static void loadData() {\n        try {\n            ObjectInputStream in =\n                new ObjectInputStream(new FileInputStream(file));\n\n            list = (ArrayList<Student>) in.readObject();\n            in.close();\n\n        }\n        catch (FileNotFoundException e) {\n            list = new ArrayList<>();\n        }\n        catch (Exception e) {\n            System.out.println(e);\n        }\n    }\n\n    // Create database\n    static void create() {\n\n        System.out.print(\"Enter Student ID: \");\n        int id = sc.nextInt();\n        sc.nextLine();\n\n        System.out.print(\"Enter Name: \");\n        String name = sc.nextLine();\n\n        System.out.print(\"Enter Roll No: \");\n        int roll = sc.nextInt();\n        sc.nextLine();\n\n        System.out.print(\"Enter Class: \");\n        String c = sc.nextLine();\n\n        System.out.print(\"Enter Marks: \");\n        double marks = sc.nextDouble();\n        sc.nextLine();\n\n        System.out.print(\"Enter Address: \");\n        String address = sc.nextLine();\n\n        list.add(new Student(id, name, roll, c, marks, address));\n\n        saveData();\n\n        System.out.println(\"Record Added Successfully!\");\n    }\n\n    // Display database\n    static void display() {\n\n        if (list.isEmpty()) {\n            System.out.println(\"No Records Found!\");\n            return;\n        }\n\n        for (Student s : list) {\n            s.display();\n        }\n    }\n\n    // Search record\n    static int search(int id) {\n\n        for (int i = 0; i < list.size(); i++) {\n\n            if (list.get(i).student_id == id) {\n                return i;\n            }\n        }\n\n        return -1;\n    }\n\n    // Delete record\n    static void delete() {\n\n        System.out.print(\"Enter Student ID to delete: \");\n        int id = sc.nextInt();\n\n        int index = search(id);\n\n        if (index != -1) {\n            list.remove(index);\n            saveData();\n\n            System.out.println(\"Record Deleted Successfully!\");\n        }\n        else {\n            System.out.println(\"Record Not Found!\");\n        }\n    }\n\n    // Update record\n    static void update() {\n\n        System.out.print(\"Enter Student ID to update: \");\n        int id = sc.nextInt();\n        sc.nextLine();\n\n        int index = search(id);\n\n        if (index != -1) {\n\n            Student s = list.get(index);\n\n            System.out.print(\"Enter New Name: \");\n            s.name = sc.nextLine();\n\n            System.out.print(\"Enter New Roll No: \");\n            s.roll_no = sc.nextInt();\n            sc.nextLine();\n\n            System.out.print(\"Enter New Class: \");\n            s.studentClass = sc.nextLine();\n\n            System.out.print(\"Enter New Marks: \");\n            s.marks = sc.nextDouble();\n            sc.nextLine();\n\n            System.out.print(\"Enter New Address: \");\n            s.address = sc.nextLine();\n\n            saveData();\n\n            System.out.println(\"Record Updated Successfully!\");\n        }\n        else {\n            System.out.println(\"Record Not Found!\");\n        }\n    }\n\n    // Search and display\n    static void searchRecord() {\n\n        System.out.print(\"Enter Student ID: \");\n        int id = sc.nextInt();\n\n        int index = search(id);\n\n        if (index != -1) {\n            list.get(index).display();\n        }\n        else {\n            System.out.println(\"Record Not Found!\");\n        }\n    }\n\n    public static void main(String[] args) {\n\n        loadData();\n\n        int choice;\n\n        do {\n            System.out.println(\"\\n===== STUDENT DATABASE =====\");\n\n            System.out.println(\"1. Create Database\");\n            System.out.println(\"2. Display Database\");\n            System.out.println(\"3. Delete Record\");\n            System.out.println(\"4. Update Record\");\n            System.out.println(\"5. Search Record\");\n            System.out.println(\"6. Exit\");\n\n            System.out.print(\"Enter Choice: \");\n            choice = sc.nextInt();\n\n            switch (choice) {\n\n                case 1:\n                    create();\n                    break;\n\n                case 2:\n                    display();\n                    break;\n\n                case 3:\n                    delete();\n                    break;\n\n                case 4:\n                    update();\n                    break;\n\n                case 5:\n                    searchRecord();\n                    break;\n\n                case 6:\n                    System.out.println(\"Thank You!\");\n                    break;\n\n                default:\n                    System.out.println(\"Invalid Choice!\");\n            }\n\n        } while (choice != 6);\n\n        sc.close();\n    }\n}"}];
+
+    const state = {
+      query: "",
+      searchCode: true,
+      compact: false,
+      theme: localStorage.getItem("oop_hub_theme") || "dark",
+    };
+
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const searchCodeToggle = document.getElementById("searchCodeToggle");
+    const expandCollapseBtn = document.getElementById("expandCollapseBtn");
+    const navList = document.getElementById("navList");
+    const mobileChips = document.getElementById("mobileChips");
+    const cardsContainer = document.getElementById("cardsContainer");
+    const statusText = document.getElementById("statusText");
+    const sidebarCount = document.getElementById("sidebarCount");
+    const themeToggle = document.getElementById("themeToggle");
+    const topFab = document.getElementById("topFab");
+    const toast = document.getElementById("toast");
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("oop_hub_theme", theme);
+      themeToggle.textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function highlightSyntax(code) {
+      const pattern = /\/\*[\s\S]*?\*\/|\/\/[^\n]*|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|@[A-Za-z_][A-Za-z0-9_]*|\b(?:import|package|class|interface|extends|implements|public|private|protected|static|final|abstract|void|int|double|float|char|boolean|long|short|byte|String|Scanner|System|new|this|super|return|if|else|for|while|do|switch|case|default|break|continue|try|catch|finally|throw|throws|instanceof|true|false|null|ArrayList|Serializable|ObjectOutputStream|ObjectInputStream|FileOutputStream|FileInputStream|Number|Integer|Exception|FileNotFoundException|ArithmeticException|ArrayIndexOutOfBoundsException|NumberFormatException)\b|\b\d+(?:\.\d+)?\b/gm;
+
+      let out = "";
+      let lastIdx = 0;
+      let match;
+
+      while ((match = pattern.exec(code)) !== null) {
+        if (match.index > lastIdx) {
+          out += escapeHtml(code.slice(lastIdx, match.index));
+        }
+
+        const tok = match[0];
+        let cls = "tok-kw";
+
+        if (tok.startsWith("//") || tok.startsWith("/*")) cls = "tok-com";
+        else if (tok.startsWith('"') || tok.startsWith("'")) cls = "tok-str";
+        else if (tok.startsWith("@")) cls = "tok-prep";
+        else if (/^\d/.test(tok)) cls = "tok-num";
+
+        out += `<span class="${cls}">${escapeHtml(tok)}</span>`;
+        lastIdx = pattern.lastIndex;
+      }
+
+      if (lastIdx < code.length) {
+        out += escapeHtml(code.slice(lastIdx));
+      }
+
+      return out;
+    }
+
+    function renderCodeLines(code) {
+      const trimmed = code.replace(/\n$/, "");
+      const rawLines = trimmed.split("\n");
+      const highlighted = highlightSyntax(trimmed);
+      const lines = highlighted.split("\n");
+
+      const terms =
+        state.searchCode && state.query.trim()
+          ? state.query.trim().toLowerCase().split(/\s+/).filter(Boolean)
+          : [];
+
+      const rows = lines
+        .map((line, idx) => {
+          const rawLower = (rawLines[idx] || "").toLowerCase();
+          const isHit = terms.length > 0 && terms.some((t) => rawLower.includes(t));
+          return `<tr class="${isHit ? "hit-line" : ""}"><td class="ln">${idx + 1}</td><td class="lc">${line || " "}</td></tr>`;
+        })
+        .join("");
+
+      return `<table class="code-table"><tbody>${rows}</tbody></table>`;
+    }
+
+    function highlightText(text, query) {
+      if (!query || !query.trim()) return escapeHtml(text);
+      const terms = query.trim().split(/\s+/).filter(Boolean);
+      if (!terms.length) return escapeHtml(text);
+      const escapedTerms = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+      const re = new RegExp(`(${escapedTerms.join("|")})`, "gi");
+      let out = "";
+      let lastIdx = 0;
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        if (m[0].length === 0) break;
+        if (m.index > lastIdx) out += escapeHtml(text.slice(lastIdx, m.index));
+        out += `<mark>${escapeHtml(m[0])}</mark>`;
+        lastIdx = re.lastIndex;
+      }
+      if (lastIdx < text.length) out += escapeHtml(text.slice(lastIdx));
+      return out;
+    }
+
+    function matchesQuery(p, query) {
+      const q = query.trim().toLowerCase();
+      if (!q) return true;
+      const terms = q.split(/\s+/).filter(Boolean);
+      const parts = [
+        String(p.id),
+        p.code,
+        `practical ${p.id}`,
+        `p${p.id}`,
+        p.title,
+        p.heading,
+        p.aim,
+        p.bullets.join(" "),
+        p.tags.join(" "),
+        p.file,
+        p.javaName,
+      ];
+      if (state.searchCode) {
+        parts.push(p.codeText || "");
+      }
+      const haystack = parts.join("\n").toLowerCase();
+      return terms.every((t) => haystack.includes(t));
+    }
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    async function copyText(text, btn) {
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          ok = true;
+        }
+      } catch (_) {}
+
+      if (!ok) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          ok = document.execCommand("copy");
+        } catch (_) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+      }
+
+      if (ok) {
+        const orig = btn.innerHTML;
+        btn.classList.add("copied");
+        btn.innerHTML = "&#10003; Copied!";
+        showToast("Code copied to clipboard");
+        setTimeout(() => {
+          btn.classList.remove("copied");
+          btn.innerHTML = orig;
+        }, 1500);
+      } else {
+        showToast("Copy failed — select code manually");
+      }
+    }
+
+    function jumpToPractical(id) {
+      const p = PRACTICALS.find((item) => item.id === id);
+      if (!p) return;
+
+      if (!matchesQuery(p, state.query)) {
+        state.query = "";
+        searchInput.value = "";
+        clearSearchBtn.classList.remove("visible");
+        render();
+      }
+
+      const el = document.getElementById(`p-${id}`);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function renderSidebar(visibleIds) {
+      navList.innerHTML = PRACTICALS.map((p) => {
+        const isMatch = visibleIds.has(p.id);
+        return `
+          <li>
+            <button class="nav-item ${isMatch ? "" : "dimmed"}" data-jump="${p.id}">
+              <span class="nav-num">${String(p.id).padStart(2, "0")}</span>
+              <span class="nav-title">${escapeHtml(p.title)}</span>
+              <span class="nav-langs">
+                <span class="dot-lang dot-java">Java</span>
+              </span>
+            </button>
+          </li>
+        `;
+      }).join("");
+
+      mobileChips.innerHTML = PRACTICALS.map(
+        (p) => `<button class="chip" data-jump="${p.id}">P${p.id} &middot; ${escapeHtml(p.title.split("(")[0].trim())}</button>`
+      ).join("");
+
+      sidebarCount.textContent = `${visibleIds.size} / ${PRACTICALS.length}`;
+    }
+
+    function buildCodePanel(p) {
+      const code = p.codeText;
+      const lines = code.replace(/\n$/, "").split("\n").length;
+      const scrollStyle = state.compact ? 'style="max-height: 240px;"' : "";
+
+      return `
+        <div class="code-box">
+          <div class="code-header">
+            <div class="code-header-left">
+              <span class="lang-pill">Java</span>
+              <span class="file-label" title="${escapeHtml(p.file)}">${escapeHtml(p.javaName)} (${escapeHtml(p.file)})</span>
+              <span class="line-count">${lines} lines</span>
+            </div>
+            <div class="code-actions">
+              <button class="copy-btn" data-copy-id="${p.id}">
+                Copy Code
+              </button>
+            </div>
+          </div>
+          <div class="code-scroll" ${scrollStyle}>
+            <pre><code>${renderCodeLines(code)}</code></pre>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const filtered = PRACTICALS.filter((p) => matchesQuery(p, state.query));
+      const visibleIds = new Set(filtered.map((p) => p.id));
+      renderSidebar(visibleIds);
+
+      if (state.query.trim()) {
+        statusText.textContent = `Found ${filtered.length} of ${PRACTICALS.length} practicals matching "${state.query.trim()}"`;
+      } else {
+        statusText.textContent = `Showing all ${PRACTICALS.length} Java OOP practicals`;
+      }
+
+      if (filtered.length === 0) {
+        cardsContainer.innerHTML = `
+          <div class="empty-state">
+            <h3>No matching practical found</h3>
+            <p>Nothing matched <strong>${escapeHtml(state.query)}</strong>.</p>
+            <button class="seg-btn active" id="resetEmptyBtn" style="padding:8px 16px; border-radius:9px;">Reset Search</button>
+          </div>
+        `;
+        document.getElementById("resetEmptyBtn").addEventListener("click", () => {
+          state.query = "";
+          searchInput.value = "";
+          clearSearchBtn.classList.remove("visible");
+          render();
+        });
+        return;
+      }
+
+      cardsContainer.innerHTML = filtered
+        .map((p) => `
+          <article class="card" id="p-${p.id}">
+            <div class="card-header">
+              <div class="card-title-group">
+                <div class="card-meta">
+                  <span class="badge-num">Practical ${String(p.id).padStart(2, "0")}</span>
+                  <span class="badge-lang badge-java">Java</span>
+                </div>
+                <h2 class="card-title">${highlightText(p.title, state.query)}</h2>
+                <p class="card-subtitle">${highlightText(p.heading, state.query)}</p>
+              </div>
+              <button class="copy-btn" data-copy-id="${p.id}" title="Copy Practical ${p.id} code">Copy Practical ${p.id}</button>
+            </div>
+
+            <div class="card-aim">
+              <p><strong>Aim:</strong> ${highlightText(p.aim, state.query)}</p>
+              <ul class="aim-bullets">
+                ${p.bullets.map((b) => `<li>${highlightText(b, state.query)}</li>`).join("")}
+              </ul>
+            </div>
+
+            <div class="code-grid">
+              ${buildCodePanel(p)}
+            </div>
+          </article>
+        `)
+        .join("");
+    }
+
+    // Event Listeners
+    searchInput.addEventListener("input", (e) => {
+      state.query = e.target.value;
+      clearSearchBtn.classList.toggle("visible", state.query.length > 0);
+      render();
+    });
+
+    searchCodeToggle.addEventListener("change", (e) => {
+      state.searchCode = e.target.checked;
+      render();
+    });
+
+    expandCollapseBtn.addEventListener("click", () => {
+      state.compact = !state.compact;
+      expandCollapseBtn.textContent = state.compact ? "Full Code Height" : "Compact View";
+      render();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      state.query = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.remove("visible");
+      searchInput.focus();
+      render();
+    });
+
+    themeToggle.addEventListener("click", () => {
+      applyTheme(state.theme === "dark" ? "light" : "dark");
+    });
+
+    document.addEventListener("click", (e) => {
+      const jumpBtn = e.target.closest("[data-jump]");
+      if (jumpBtn) {
+        jumpToPractical(Number(jumpBtn.dataset.jump));
+        return;
+      }
+
+      const copyBtn = e.target.closest("[data-copy-id]");
+      if (copyBtn) {
+        const id = Number(copyBtn.dataset.copyId);
+        const p = PRACTICALS.find((item) => item.id === id);
+        if (p && p.codeText) {
+          copyText(p.codeText, copyBtn);
+        }
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement !== searchInput) {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      } else if (e.key === "Escape" && document.activeElement === searchInput) {
+        if (state.query) {
+          state.query = "";
+          searchInput.value = "";
+          clearSearchBtn.classList.remove("visible");
+          render();
+        } else {
+          searchInput.blur();
+        }
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      topFab.classList.toggle("show", window.scrollY > 380);
+    });
+
+    topFab.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Init
+    applyTheme(state.theme);
+    render();
+  </script>
+</body>
+</html>
